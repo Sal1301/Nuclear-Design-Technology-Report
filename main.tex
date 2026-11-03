@@ -147,6 +147,7 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
 \begin{minipage}[t]{0.57\linewidth}
 \centering
 \captionof{table}{Heat transfer coefficients and range checks.}
+\label{tab:h}
 \begin{tabular}{@{}llclr@{}}
 \toprule
 Coeff. & Correlation & Value $\left[\frac{W}{m^2K}\right]$ & Validity Range & Actual Value\\
@@ -161,7 +162,6 @@ $h_2$ & McAdams & $1165$ & $10^9 <Ra<10^{13}$ & $8.353\cdot10^{14}$\\
 \begin{minipage}[t]{0.40\linewidth}
 \centering
 \captionof{table}{Contributions to $1/U_2$ (referred to $r_o$).}
-\label{tab:h}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Contribution & $R\left[\frac{m^2K}{W}\right]$ & \% \\
@@ -184,9 +184,9 @@ q'''(r)=q'''_0\,e^{-\mu (r-a)}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figures/Gamma_source.png}
-    \caption{$q'''(r)$ across liner and shell}
-    \label{fig:gamma_soirce}
+    \includegraphics[width=0.7\textwidth]{Figures/Gamma_source.pdf}
+    \caption{$q'''(r)$ across liner and shell.}
+    \label{fig:gamma_source}
 \end{figure}
 
 \subsection{Temperature profile: lined vs. unlined, and $q'''_0=0$}
