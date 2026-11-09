@@ -107,34 +107,53 @@ $t_{ts}=\dots$~mm, maximum thermal stress $\dots$~MPa.
     Using the same value on both sides, $p_d=83$~bar (8.3~MPa), gives a single consistent design pressure for the shell.
 \end{enumerate}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 \section{Vessel Cylindrical Shell}
 In this part is studied the sizing of the vessel cylindrical shell under the design conditions, and verification under static load for the operating conditions of Service Level A.
+\begin{enumerate}
+    \item \textbf{Select the Quality Group, the Safety Class and the Seismic Category of the vessel.}\\
+    The quality group choosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class choosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. The seismic category choosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
+    \item \textbf{Select the design pressure for the vessel, consistently with your answers to Part 0, and assume a tentative design temperature.}\\
+    In agreement with what we said in part 0, the design pressure is driven by accidental scenario condition and it's choosen as:
+    \[
+    p_{design}=8,3\ MPa
+    \]
+    The tentative design temperature is choosen as:
+    \[
+    T_{design}=350 ^\circ
+    \]
+    This value allow us to neglect the creep phenomena. It is below the $360 ^\circ$ limit of NB-1120 and NB-3112.4.
+    \item \textbf{Find the tentative thickness of the cylindrical shell, reporting the three following steps separately:}
+    \begin{enumerate}
+        \item \textbf{The thickness required under internal pressure, following the procedure of ASME III, Division 1, NB‐3324.1.}\\
+        The formula stated in the ASME code is:
+        \[
+        t=\frac{P\cdot R_i}{S_m-0.5\cdot P}
+        \]
+        where $P$ is the design pressure, $R_i$ is the internal radius and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285\ MPa$ while $S_u(T)=const.=550\ MPa $ and so:
+        \[
+        S_m=\min(\frac{S_u}{3},\frac{2S_y}{3})=183.3 MPa
+        \]
+        Thus imposing $P=8,3\ MPa$ and $R_i=1,5\ m$ we obtain:
+        \[
+        t=\frac{8,3\ MPa\cdot 1,5\ m}{183,3\ MPa-4,15\ MPa}=69,5\ mm
+        \]
+        \item \textbf{The thickness required under external pressure, following the procedure of ASME III, Division 1, NB‐3133, with the external‐pressure charts of ASME BPVC Section II, Part D (2010), Subpart 3 (Figs. 3 and 4 in the Annex). Define the unsupported length L as NB‐3133.2 does, and state what you assume for the heads, which Fig. 1 draws only schematically. Report the geometrical ratios used to enter the charts, the factors A and B you obtain, and the resulting allowable external pressure. Take into account the fabrication tolerances on the shape of the shell: state the value you assume and whether it enters the chart procedure.}\\
+        We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): $L=7\ m +\frac{1}{3}\cdot \frac{D_o}{2}\cdot 2=7\ m+\frac{1}{3}\cdot D_o$ where $D_o$ is the outer diameter.
+        \begin{table}[H]\centering\small
+        \caption{Dimensioning for components under external pressure}
+        \begin{tabular}{lccccccccccc}
+        \toprule
+        T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m] & Respect tolerances? \\
+        \midrule
+        0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 115 & 3,38 & -58\% & 0,024 & NO \\
+        
+        \bottomrule
+        \end{tabular}
+        \end{table}
+        \item \textbf{Select the tentative thickness of the vessel cylindrical shell, choosing between the thickness obtained at item 3a and the thickness obtained at item 3b.}\\
+        
+    \end{enumerate}
+\end{enumerate}
 
 
 \section{Thermal analysis of the lined vessel}
