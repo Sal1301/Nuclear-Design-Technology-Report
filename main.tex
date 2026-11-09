@@ -133,28 +133,58 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \[
         S_m=\min(\frac{S_u}{3},\frac{2S_y}{3})=183.3 MPa
         \]
-        Thus imposing $P=8,3\ MPa$ and $R_i=1,5\ m$ we obtain:
+        Thus imposing $P=8,3\ MPa$ and $R_i=1,505\ m$ we obtain:
         \[
-        t=\frac{8,3\ MPa\cdot 1,5\ m}{183,3\ MPa-4,15\ MPa}=69,5\ mm
+        t=\frac{8,3\ MPa\cdot 1,505\ m}{183,3\ MPa-4,15\ MPa}=69,7\ mm
         \]
         \item \textbf{The thickness required under external pressure, following the procedure of ASME III, Division 1, NB‐3133, with the external‐pressure charts of ASME BPVC Section II, Part D (2010), Subpart 3 (Figs. 3 and 4 in the Annex). Define the unsupported length L as NB‐3133.2 does, and state what you assume for the heads, which Fig. 1 draws only schematically. Report the geometrical ratios used to enter the charts, the factors A and B you obtain, and the resulting allowable external pressure. Take into account the fabrication tolerances on the shape of the shell: state the value you assume and whether it enters the chart procedure.}\\
-        We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): $L=7\ m +\frac{1}{3}\cdot \frac{D_o}{2}\cdot 2=7\ m+\frac{1}{3}\cdot D_o$ where $D_o$ is the outer diameter.
+        We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): 
+        \[
+        L=7\ m +\frac{1}{3}\cdot \frac{D_o}{2}\cdot 2=7\ m+\frac{1}{3}\cdot D_o
+        \]
+        where $D_o$ is the outer diameter. To account for tolerances we consider NB-4221.1 that gives a way to calculate the \textit{maximum difference in cross sectional diameters}:
+        \[
+        \Delta t\ [mm]=\min\left(  \frac{D\ [mm]+1250}{200},\frac{D[mm]}{100}\right)=21,3\ mm
+        \]
+        The maximum plus or minus deviation from the true
+        circular shall not exceed the maximum permissible deviation obtained from Fig. NB-4221.2(a)-1. This value is computes as $e$ in the following table.
         \begin{table}[H]\centering\small
         \caption{Dimensioning for components under external pressure}
-        \begin{tabular}{lccccccccccc}
+        \begin{tabular}{lcccccccccc}
         \toprule
-        T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m] & Respect tolerances? \\
+        T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m] \\
         \midrule
-        0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 115 & 3,38 & -58\% & 0,024 & NO \\
-        
+        0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 109 & 3,21  & -61\% & 0,024 \\
+        0,139  & 3,288 & 8,096 & 2,462 & 23,655 & 0,0045 & 124 & 6,99  & -16\% & 0,042 \\
+        0,15   & 3,31  & 8,103 & 2,448 & 22,067 & 0,0052 & 126 & 7,61  & -8\%  & 0,045 \\
+        0,165  & 3,34  & 8,113 & 2,429 & 20,242 & 0,0058 & 127 & 8,37  & 1\%   & 0,050 \\
+        0,17   & 3,35  & 8,117 & 2,423 & 19,706 & 0,006  & 128 & 8,66  & 4\%   & 0,051 \\
+        0,2    & 3,41  & 8,137 & 2,386 & 17,050 & 0,0075 & 131 & 10,24 & 23\%  & 0,060 \\
         \bottomrule
         \end{tabular}
         \end{table}
+        The factor $B$ is taken from the tabular values of Fig. CS-5 (Table CS-5) on the 345~$^\circ$C curve, the highest available, since the tentative design temperature of 350~$^\circ$C lies above it, with logarithmic interpolation in $A$. The allowable pressure is $P_a=4B/(3D_o/t)$.\\
+        The tolerances do not enter the chart procedure: they are a fabrication requirement that guarantees its validity (ASME II-D, 3-500(a)(4)). Anyway, the tolerance requisites are satisfied by all the values computed:
+        \[
+        e\geq\Delta t
+        \]
+        Thus we have no concern for what regard tolerances.
+        The acceptable thickness are the ones with an acceptable pressure higher than the design pressure and so with a positive margin, defined as:
+        \[
+        \text{margin}=\frac{P_a-P_{design}}{P_{design}}
+        \]
+        The value of thickness giving acceptable results are $165 mm$ and $170 mm$, but we can't choose the first one due to the margin, which is too small. Then the choosen thickness for the following is:
+        \[
+        t=170\ mm
+        \]
+        This gives us a greater margin and adopt a "rounded up" number, more common in industrial fabrications.
         \item \textbf{Select the tentative thickness of the vessel cylindrical shell, choosing between the thickness obtained at item 3a and the thickness obtained at item 3b.}\\
-        
+        From item 3a and item 3b we obtain two value of thickness, respectively accounting for the internal pressure and external pressure. We see that the second one is greater, meaning that the sizing of the vessel is external pressure dominated. The choosen value of thickness is then:
+        \[
+        t=170\ mm
+        \]
     \end{enumerate}
 \end{enumerate}
-
 
 \section{Thermal analysis of the lined vessel}
 \assump{Natural convection with $\Delta T=30$~K, 1D radial conduction, Z3ST model.}
@@ -182,7 +212,7 @@ $h_2$ & McAdams & \htwo & $10^9 <Ra<10^{13}$ & $8.353\cdot10^{14}$\\
 \end{minipage}\hfill
 \begin{minipage}[t]{0.40\linewidth}
 \centering
-\captionof{table}{Contributions to $1/U_2$ (referred to $r_o$).}
+\captionof{table}{Contributions to $1/U_2$ (referred to the outer surface of the vessel $r_o$).}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Contribution & $R\left[\frac{m^2K}{W}\right]$ & \% \\
@@ -212,14 +242,19 @@ at the shell inner surface and \qend~\si{\mega\watt\per\meter\cubed} at the inte
 (Fig.~\ref{fig:gamma_source}). The liner is almost transparent to the gamma field, while the vessel
 is optically thick ($\mu t=~$\mut): the heat generation is deposited mostly in the inner part of the shell, causing a strong temperature gradient across the wall.
 \subsection{Temperature profile: lined vs. unlined, and $q'''_0=0$}
+Why the liner? \dots
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{Figures/Temperature_shape.pdf}
+    \includegraphics[width=0.7\textwidth]{Figures/.pdf}
     \caption{$T(r)$: lined, unlined, no source; slab check.}
     \label{fig:T_r}
 \end{figure}
 
-Why the liner? \dots
+$T_{wett}, T_{lin}, T_{out}$, position ad value of $T_{max}$, $T_{Average}$;
+Compare T with and without liner: explain differences.
+Heat flux on Inner and outer without gammasource and compare it with the T profile with the liner
+
+
 \section{Closure of design and structural verification (Part 1, items 8--9; Part 2)}
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
 
