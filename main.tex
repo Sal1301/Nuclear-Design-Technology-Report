@@ -229,7 +229,7 @@ $U_2=1/R_{tot}$ & \multicolumn{2}{c}{\Utwo \si{\watt\per\meter\squared\per\kelvi
 The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water. Thus, even assuming an error of a factor 4 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
 
 \subsection{Gamma heat source}
-
+\label{sec:gamma}
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{Figures/Gamma_source.pdf}
@@ -239,19 +239,52 @@ The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h})
 The gamma heat source decays as $q'''(r)=q'''_0\,e^{-\mu(r-a)}$, with
 $q'''_0=~$\qzero~\si{\mega\watt\per\meter\cubed} at the wetted surface, \qlin~\si{\mega\watt\per\meter\cubed}
 at the shell inner surface and \qend~\si{\mega\watt\per\meter\cubed} at the interface with the insulation
-(Fig.~\ref{fig:gamma_source}). The liner is almost transparent to the gamma field, while the vessel
+(Fig. \ref{fig:gamma_source}). The liner is almost transparent to the gamma field, while the vessel
 is optically thick ($\mu t=~$\mut): the heat generation is deposited mostly in the inner part of the shell, causing a strong temperature gradient across the wall.
-\subsection{Temperature profile: lined vs. unlined, and $q'''_0=0$}
+\subsection{Temperature profile}
+\label{sec:temp_profile}
 Why the liner? \dots
+
+The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
+\textbf{Boundary conditions}: convection to the primary fluid at the wetted surface ($h_1=7489$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
+Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.8^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=425.0^\circ$C at $108~mm$ from the vessel inner surface, and decreases to $415.2^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/t$, is $416.5^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+ The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=[\ldots]^\circ$C against $425.0^\circ$C from Z3ST ($[\ldots]\%$ difference), consistent with the neglected curvature.
+
+\textbf{Effect of the liner}: removing the liner (same vessel, same boundary conditions) gives 
+$T_{max}=[\ldots]^\circ$C, $\bar T=[\ldots]^\circ$C. Two effects compete. 
+The liner attenuates the gamma flux by a factor 
+$e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface 
+(from $[\ldots]$ to $[\ldots]$ MW\,m$^{-3}$) and thus the peak. On the other 
+hand, its lower conductivity ($20.1$ vs.\ $37.8$ W\,m$^{-1}$K$^{-1}$) adds 
+a thermal resistance and raises the vessel inner-surface temperature 
+by [\ldots]~K. The net result is [\ldots].
+
+
+\begin{table}[ht]
+  \centering
+  \caption{Characteristic temperatures ($^\circ$C).}
+  \label{tab:T-profile}
+  \begin{tabular}{lcc}
+    \hline
+     & With liner & Without liner \\
+    \hline
+    Wetted surface            & 236.4 & -- \\
+    Vessel inner surface      & 280.8 & [\ldots] \\
+    Vessel outer surface      & 415.2 & [\ldots] \\
+    $T_{max}$ (position, mm)  & 425.0 (108) & [\ldots] \\
+    $\bar T$ across vessel    & 416.5 & [\ldots] \\
+    \hline
+  \end{tabular}
+\end{table}
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{Figures/.pdf}
-    \caption{$T(r)$: lined, unlined, no source; slab check.}
+    \includegraphics[width=0.7\textwidth]{Figures/Z3ST_noshield.pdf}
+    \caption{Radial temperature profile across liner and vessel (Z3ST), with and without liner.}
     \label{fig:T_r}
 \end{figure}
 
-$T_{wett}, T_{lin}, T_{out}$, position ad value of $T_{max}$, $T_{Average}$;
-Compare T with and without liner: explain differences.
+
 Heat flux on Inner and outer without gammasource and compare it with the T profile with the liner
 
 
