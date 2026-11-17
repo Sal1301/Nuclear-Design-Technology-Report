@@ -111,17 +111,17 @@ $t_{ts}=\dots$~mm, maximum thermal stress $\dots$~MPa.
 In this part is studied the sizing of the vessel cylindrical shell under the design conditions, and verification under static load for the operating conditions of Service Level A.
 \begin{enumerate}
     \item \textbf{Select the Quality Group, the Safety Class and the Seismic Category of the vessel.}\\
-    The quality group choosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class choosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. The seismic category choosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
+    The quality group choosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class choosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. IN this class all the components of the primary circuit are included. The seismic category choosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
     \item \textbf{Select the design pressure for the vessel, consistently with your answers to Part 0, and assume a tentative design temperature.}\\
     In agreement with what we said in part 0, the design pressure is driven by accidental scenario condition and it's choosen as:
     \[
-    p_{design}=8,3\ MPa
+    p_{design}=8.3~\text{MPa}
     \]
     The tentative design temperature is choosen as:
     \[
     T_{design}=350 ^\circ
     \]
-    This value allow us to neglect the creep phenomena. It is below the $360 ^\circ$ limit of NB-1120 and NB-3112.4.
+    This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$ limit of NB-1120 and NB-3112.4.
     \item \textbf{Find the tentative thickness of the cylindrical shell, reporting the three following steps separately:}
     \begin{enumerate}
         \item \textbf{The thickness required under internal pressure, following the procedure of ASME III, Division 1, NB‐3324.1.}\\
@@ -129,13 +129,13 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \[
         t=\frac{P\cdot R_i}{S_m-0.5\cdot P}
         \]
-        where $P$ is the design pressure, $R_i$ is the internal radius and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285\ MPa$ while $S_u(T)=const.=550\ MPa $ and so:
+        where $P$ is the design pressure, $R_i$ is the internal radius and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285~\text{MPa}$ while $S_u(T)=const.=550~\text{MPa} $ and so:
         \[
-        S_m=\min(\frac{S_u}{3},\frac{2S_y}{3})=183.3 MPa
+        S_m=\min(\frac{S_u}{3},\frac{2S_y}{3})=183.3~\text{MPa}
         \]
-        Thus imposing $P=8,3\ MPa$ and $R_i=1,505\ m$ we obtain:
+        Thus imposing $P=8.3~\text{MPa}$ and $R_i=1,505\ m$ we obtain:
         \[
-        t=\frac{8,3\ MPa\cdot 1,505\ m}{183,3\ MPa-4,15\ MPa}=69,7\ mm
+        t=\frac{8.3~\text{MPa}\cdot 1.505\ m}{183.3~\text{MPa}-4.15~\text{MPa}}=69.7\ mm
         \]
         \item \textbf{The thickness required under external pressure, following the procedure of ASME III, Division 1, NB‐3133, with the external‐pressure charts of ASME BPVC Section II, Part D (2010), Subpart 3 (Figs. 3 and 4 in the Annex). Define the unsupported length L as NB‐3133.2 does, and state what you assume for the heads, which Fig. 1 draws only schematically. Report the geometrical ratios used to enter the charts, the factors A and B you obtain, and the resulting allowable external pressure. Take into account the fabrication tolerances on the shape of the shell: state the value you assume and whether it enters the chart procedure.}\\
         We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): 
@@ -144,7 +144,7 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \]
         where $D_o$ is the outer diameter. To account for tolerances we consider NB-4221.1 that gives a way to calculate the \textit{maximum difference in cross sectional diameters}:
         \[
-        \Delta t\ [mm]=\min\left(  \frac{D\ [mm]+1250}{200},\frac{D[mm]}{100}\right)=21,3\ mm
+        \Delta t\ [mm]=\min\left(  \frac{D\ [mm]+1250}{200},\frac{D[mm]}{100}\right)=21.3\ mm
         \]
         The maximum plus or minus deviation from the true
         circular shall not exceed the maximum permissible deviation obtained from Fig. NB-4221.2(a)-1. This value is computes as $e$ in the following table.
@@ -154,12 +154,12 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \toprule
         T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m] \\
         \midrule
-        0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 109 & 3,21  & -61\% & 0,024 \\
-        0,139  & 3,288 & 8,096 & 2,462 & 23,655 & 0,0045 & 124 & 6,99  & -16\% & 0,042 \\
-        0,15   & 3,31  & 8,103 & 2,448 & 22,067 & 0,0052 & 126 & 7,61  & -8\%  & 0,045 \\
-        0,165  & 3,34  & 8,113 & 2,429 & 20,242 & 0,0058 & 127 & 8,37  & 1\%   & 0,050 \\
-        0,17   & 3,35  & 8,117 & 2,423 & 19,706 & 0,006  & 128 & 8,66  & 4\%   & 0,051 \\
-        0,2    & 3,41  & 8,137 & 2,386 & 17,050 & 0,0075 & 131 & 10,24 & 23\%  & 0,060 \\
+        0.0695 & 3.149 & 8.050 & 2.556 & 45.309 & 0.0016 & 109 & 3.21  & -61\% & 0.024 \\
+        0.139  & 3.288 & 8.096 & 2.462 & 23.655 & 0.0045 & 124 & 6.99  & -16\% & 0.042 \\
+        0.15   & 3.31  & 8.103 & 2.448 & 22.067 & 0.0052 & 126 & 7.61  & -8\%  & 0.045 \\
+        0.165  & 3.34  & 8.113 & 2.429 & 20.242 & 0.0058 & 127 & 8.37  & 1\%   & 0.050 \\
+        0.17   & 3.35  & 8.117 & 2.423 & 19.706 & 0.006  & 128 & 8.66  & 4\%   & 0.051 \\
+        0.2    & 3.41  & 8.137 & 2.386 & 17.050 & 0.0075 & 131 & 10.24 & 23\%  & 0.060 \\
         \bottomrule
         \end{tabular}
         \end{table}
@@ -226,7 +226,7 @@ $U_2=1/R_{tot}$ & \multicolumn{2}{c}{\Utwo \si{\watt\per\meter\squared\per\kelvi
 \end{tabular}
 \end{minipage}
 \end{table}
-The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water. Thus, even assuming an error of a factor 4 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
+The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water. Thus, even assuming an error of a factor 2 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
 
 \subsection{Gamma heat source}
 \label{sec:gamma}
@@ -246,9 +246,9 @@ is optically thick ($\mu t=~$\mut): the heat generation is deposited mostly in t
 Why the liner? \dots
 
 The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
-\textbf{Boundary conditions}: convection to the primary fluid at the wetted surface ($h_1=7489$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
-\textbf{Results}: Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.8^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=425.0^\circ$C at $108~mm$ from the vessel inner surface, and decreases to $415.2^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/t$, is $416.5^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
-\textbf{Effect of the liner}: removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=395.3^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from $4.84$ to $4.29$ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $44~K$.
+\textbf{Boundary conditions}: convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
+\textbf{Results}: Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.8^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=425.0^\circ$C at $108~mm$ from the vessel inner surface, and decreases to $415.2^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is $416.5^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+\textbf{Effect of the liner}: removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=395.3^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $44~K$.
 
 
 \begin{table}[ht]
@@ -332,11 +332,11 @@ Design temperature & \dots & \dots \\
 \toprule
 Quantity & No shield & With shield \\
 \midrule
-$q'''_0$ at shell inner surface [\si{\mega\watt\per\meter\cubed}] & \dots & \dots \\
+$q'''_0$ at shell inner surface [\si{\mega\watt\per\meter\cubed}] & \qlin & \dots \\
 $T_{max}$ [\si{\celsius}] & \dots & \dots \\
 Design temperature [\si{\celsius}] & \dots & \dots \\
 Max thermal stress [MPa] & \dots & \dots \\
-Vessel thickness [mm] & \dots & \dots \\
+Vessel thickness [mm] & \ & \dots \\
 \bottomrule
 \end{tabular}
 \end{table}
