@@ -116,42 +116,44 @@ The static head of the CPP water ($\approx 0.1$~bar) is negligible.
 
     \item \textbf{For the scenario that loads the vessel cylindrical shell under internal pressure, discuss the margin you adopt between the operating pressure and the design pressure, with reference to the set pressure of the pressure relief devices (NB‐7410). For the scenario that loads the vessel cylindrical shell under external pressure, justify whether an analogous margin is required.}\\
     \begin{enumerate}
-  \item \textit{Internal pressure (loss of containment water).}
-  NB-7410 requires that the set pressure of at least one pressure relief device of
-  the primary system be not greater than the design pressure. At the same time, the
-  set pressure must be above the operating pressure by a margin that covers normal
-  pressure fluctuations, set-point tolerance and blowdown, to avoid spurious
-  lifting. A margin of about 10\% is typical for PWR primary systems, so we adopt
-  \[
+    \item \textit{Internal pressure (loss of containment water).}
+    NB-7410 requires that the set pressure of at least one pressure relief device of
+    the primary system be not greater than the design pressure. At the same time, the
+    set pressure must be above the operating pressure by a margin that covers normal
+    pressure fluctuations, set-point tolerance and blowdown, to avoid spurious
+    lifting. A margin of about 10\% is typical for PWR primary systems, so we adopt
+    \[
     p_{D,i} = 1.1\,p_{op} = 8.25~\text{MPa} \;\rightarrow\; 8.3~\text{MPa}.
-  \]
-  The margin is set by the relief-device logic, not by the shell strength.
+    \]
+    The margin is set by the relief-device logic, not by the shell strength.
 
-  \item \textit{External pressure (LOCA).}
-  No analogous margin is required. The CPP water is still and unpowered: no
-  physical mechanism can raise its pressure above the operating value while the
-  primary is depressurised and no relief device protects it from an overpressure
-  that cannot occur. Moreover, the safety factor against buckling is already built
-  into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be unduly
-  conservative and sizing against buckling is expensive. Hence
-  \[
+    \item \textit{External pressure (LOCA).}
+    No analogous margin is required. The CPP water is still and unpowered: no
+    physical mechanism can raise its pressure above the operating value while the
+    primary is depressurised and no relief device protects it from an overpressure
+    that cannot occur. Moreover, the safety factor against buckling is already built
+    into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be unduly
+    conservative and sizing against buckling is expensive. Hence
+    \[
     p_{D,e} = p_{op} = 7.5~\text{MPa}, \qquad p_i = 0.
-  \]
-\end{enumerate}
+    \]
+    \end{enumerate}
 The two design pressures are specified separately (NB-3112.1(a)), and each is used
 in its own check: $p_{D,i}$ in the internal-pressure sizing, $p_{D,e}$ in the
 external-pressure (buckling) sizing.
 
+\end{enumerate}
 \section{Vessel Cylindrical Shell}
 In this part is studied the sizing of the vessel cylindrical shell under the design conditions, and verification under static load for the operating conditions of Service Level A.
 \begin{enumerate}
     \item \textbf{Select the Quality Group, the Safety Class and the Seismic Category of the vessel.}\\
     The quality group chosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class chosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. In this class all the components of the primary circuit are included. The seismic category chosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
     \item \textbf{Select the design pressure for the vessel, consistently with your answers to Part 0, and assume a tentative design temperature.}\\
-    In agreement with what we said in part 0, the design pressure is driven by accidental scenario condition and it's choosen as:
-    \[
-    p_{design}=8.3~\text{MPa}
-    \]
+    In agreement with Part~0, two design pressures are specified:
+\[
+  p_{D,i} = 8.3~\text{MPa}\  \qquad
+  p_{D,e} = 7.5~\text{MPa}\ 
+\]
     The tentative design temperature is choosen as:
     \[
     T_{design}=350 ^\circ
@@ -172,6 +174,7 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \[
         t=\frac{8.3~\text{MPa}\cdot 1.505\ m}{183.3~\text{MPa}-4.15~\text{MPa}}=69.7\ mm
         \]
+        %% DA RIVEDERE USARE P_D,e CORRETTA
         \item \textbf{The thickness required under external pressure, following the procedure of ASME III, Division 1, NB‐3133, with the external‐pressure charts of ASME BPVC Section II, Part D (2010), Subpart 3 (Figs. 3 and 4 in the Annex). Define the unsupported length L as NB‐3133.2 does, and state what you assume for the heads, which Fig. 1 draws only schematically. Report the geometrical ratios used to enter the charts, the factors A and B you obtain, and the resulting allowable external pressure. Take into account the fabrication tolerances on the shape of the shell: state the value you assume and whether it enters the chart procedure.}\\
         We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): 
         \[
@@ -248,6 +251,7 @@ $h_2$ & McAdams & \htwo & $10^9 <Ra<10^{13}$ & $8.353\cdot10^{14}$\\
 \begin{minipage}[t]{0.40\linewidth}
 \centering
 \captionof{table}{Contributions to $1/U_2$ (referred to the outer surface of the vessel $r_o$).}
+\label{tab:U}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Contribution & $R\left[\frac{m^2K}{W}\right]$ & \% \\
@@ -261,7 +265,7 @@ $U_2=1/R_{tot}$ & \multicolumn{2}{c}{\Utwo \si{\watt\per\meter\squared\per\kelvi
 \end{tabular}
 \end{minipage}
 \end{table}
-The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water. Thus, even assuming an error of a factor 2 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
+The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water (Tab. \ref{tab:U}). Thus, even assuming an error of a factor 2 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
 
 \subsection{Gamma heat source}
 \label{sec:gamma}
@@ -347,10 +351,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \label{fig:T_r}
 \end{figure}
 
-The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=^\circ$C against $425.0^\circ$C from Z3ST ($[\ldots]\%$ difference), consistent with the neglected curvature.
-
-Heat flux on Inner and outer without gammasource and compare it with the T profile with the liner
-
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($1.5^\circ C$ difference), consistent with the neglected curvature.
 
 \section{Closure of design and structural verification (Part 1, items 8--9; Part 2)}
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
@@ -439,7 +440,6 @@ Design temperature & \dots & \dots \\
         \item it retains the smallest $s$ satisfying both conditions.
     \end{enumerate}
     The temperature field was cross-checked against the closed-form slab solution~\cite{Cumo}.
-
     Without shield the script gives $T_{max}=433.5$~\si{\celsius}, against \Tmaxnosh~\si{\celsius} from Z3ST: the sizing is therefore slightly conservative. The temperature condition governs. It requires $f\le0.72$, i.e., rounding up, $s_{min}=\tsmin$~mm, while the stress condition is already satisfied at this thickness. The selected thickness is
     \[
         s=\tts~\text{mm},
