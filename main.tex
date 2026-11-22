@@ -15,6 +15,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[super]{natbib}
+\usepackage{subcaption}
 \bibliographystyle{plain}
 
 
@@ -270,12 +271,24 @@ The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h})
 
 \subsection{Gamma heat source}
 \label{sec:gamma}
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{Figures/Gamma_source.pdf}
+    \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+        \includegraphics[width=\textwidth]{Figures/Gamma_source.pdf}
     \caption{Radial profile of the gamma heat source $q'''(r)$ across the liner and the vessel shell.}
     \label{fig:gamma_source}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Temperature_shape_corrected.pdf}
+    \caption{Radial temperature profile across the liner and the vessel cylindrical shell, with and without volumetric gamma source.}
+    \label{fig:different_shape}
+    \end{subfigure}
 \end{figure}
+
 The gamma heat source decays as $q'''(r)=q'''_0\,e^{-\mu(r-a)}$, with
 $q'''_0=~$\qzero~\si{\mega\watt\per\meter\cubed} at the wetted surface, \qlin~\si{\mega\watt\per\meter\cubed}
 at the shell inner surface and \qend~\si{\mega\watt\per\meter\cubed} at the interface with the insulation
@@ -309,11 +322,8 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
 \paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=395.3^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $44~K$.
 
 \begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.1}
-\begin{minipage}[t]{0.50\linewidth}
 \centering
+
   \captionof{table}{Characteristic temperatures ($^\circ$C).}
   \label{tab:T-profile}
   \begin{tabular}{lcc}
@@ -327,21 +337,6 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     $\bar T$ across vessel    & 416.5 & 395.3 \\
     \hline
   \end{tabular}
-  \end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\captionof{table}{Heat flux on the vessel shell (kW\,m$^{-2}$) without source.}
-\begin{tabular}{@{}lcc@{}}
-\toprule
- & Without liner & With liner\\
- \midrule
- Inner surface & &\\
- Outer surface & &\\
- \bottomrule
-
-
-\end{tabular}
-\end{minipage}
 \end{table}
 
 
@@ -352,7 +347,8 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \label{fig:T_r}
 \end{figure}
 
-The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($1.5^\circ C$ difference), consistent with the neglected curvature.
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($1.5^\circ C$ difference), consistent with the neglected curvature.\par
+With the source, the profile exhibits an internal maximum, as the deposited power is removed both towards the primary fluid and, through the thermal insulation, towards the CPP water. Without the source, the profile is monotonic and the metal stays close to the primary fluid temperature, with heat fluxes of $3.47$~kW\,m$^{-2}$ and $3.47$~kW\,m$^{-2}$ at the inner and outer surfaces of the shell, respectively, entirely set by the thermal resistance of the insulation. The comparison shows that the thermal load on the vessel is dominated by gamma heating rather than by the primary-fluid/CPP temperature difference.
 
 \section{Closure of design and structural verification (Part 1, items 8--9; Part 2)}
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
