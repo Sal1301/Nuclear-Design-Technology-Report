@@ -14,6 +14,10 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\usepackage[super]{natbib}
+\bibliographystyle{plain}
+
+
 
 \input{data/variables.tex}
 
@@ -75,14 +79,30 @@ $t_{ts}=\dots$~mm, maximum thermal stress $\dots$~MPa.
     Because the vessel is not creep-governed, we use the design stress intensity, Sm, from Section II Part D (Table 2A for these ferritic materials). There is no time-dependent allowable (no St, Smt, or rupture-based limits).
 
     \item \textbf{In normal operation the pressure difference across the vessel cylindrical shell is zero: in this problem, the design pressure is therefore set by accidental scenarios. Identify the scenarios that have to be considered (e.g., loss of the primary coolant, loss of the containment water), state for each of them which side of the vessel cylindrical shell remains pressurised, and define the corresponding design pressure and how it differs from the operating value. The design temperature is not set by those scenarios: state how the Code defines it (NCA‐ 2142.1(b), NB‐3112.2(a) and((c)) and why the internal heat generation of the gamma radiation has to be considered.}\\
-    The main accidental scenarios that must be considered are:
-    \begin{enumerate}
-        \item Loss of primary coolant (LOCA).\\
-        The inside of the shell depressurises to about 1 bar, while the containment water remains at 75 bar. The shell is under external pressure (compression), with $\Delta p \approx 74$--$75$ bar.
-        The relevant check is buckling (NB-3133).
-        \item Loss of containment water.\\
-        The primary side stays at 75 bar and the outside drops to about 1 bar. The shell is under internal pressure (tension), with $\Delta p \approx 74$--$75$ bar, so NB-3324.1 and NB-3221 apply.
-    \end{enumerate}
+In normal operation the inside and the outside of the vessel are at the same
+pressure, so the net pressure difference across the shell is zero. Since
+NCA-2142.1(a) defines the design pressure on the loadings for which Level~A limits
+apply, here it would be zero: the design pressures are therefore set on the two accidental scenarios that envelop the possible pressure
+differences. Pressures are gauge (NB-3112.1(b)).
+\begin{enumerate}
+  \item \textit{Loss of primary coolant (LOCA, containment intact).}
+  % optional
+  The break is assumed outside the CPP boundary (e.g. on a line crossing it);
+  otherwise the primary would discharge into the CPP and the two pressures would
+  equalise.
+  %
+  The inside depressurises ($p_i = 0$), while the still CPP water stays at
+  7.5~MPa. The shell is loaded by external pressure and the relevant check is
+  buckling (NB-3133). Design pressure: $p_{D,e} = p_{op} = 7.5$~MPa (no margin, see question~3).
+
+  \item \textit{Loss of containment water.}
+  The CPP is emptied ($p_e = 0$), while the primary coolant remains at the
+  operating pressure or slightly above it. The shell is loaded by internal
+  pressure, and NB-3324.1 and NB-3221 apply. Design pressure:
+  $p_{D,i} = 1.1\,p_{op} = 8.25$~MPa $\rightarrow$ 8.3~MPa, i.e.\ 10\% above the
+  operating pressure (see question~3).
+\end{enumerate}
+The static head of the CPP water ($\approx 0.1$~bar) is negligible.
     The design temperature is defined by the code in the following sections:
     \begin{enumerate}
         \item NCA-2142.1(b)\\
@@ -96,17 +116,31 @@ $t_{ts}=\dots$~mm, maximum thermal stress $\dots$~MPa.
 
     \item \textbf{For the scenario that loads the vessel cylindrical shell under internal pressure, discuss the margin you adopt between the operating pressure and the design pressure, with reference to the set pressure of the pressure relief devices (NB‐7410). For the scenario that loads the vessel cylindrical shell under external pressure, justify whether an analogous margin is required.}\\
     \begin{enumerate}
-        \item Internal pressure (loss of containment water).\\
-        The primary side stays at $p_{op}=75$~bar. The relief devices of NB-7410 must be set so that (i) the set pressure of at least one device is not above the design pressure, and (ii) the pressure reached during relief (accumulation) does not exceed 110\% of the design pressure. At the same time, the set pressure must lie above the operating pressure by a margin covering normal pressure fluctuations, valve set-point tolerance and simmer/blowdown, to avoid spurious lifting. A margin of about 10\% is typical for PWR primary systems so it is possible to adopt:
-        \[
-            p_{d,int} = 1.1\,p_{op} = 82.5~\text{bar} \;\rightarrow\; 83~\text{bar}\;(8.3~\text{MPa}),
-        \]
-        with a maximum relief pressure of $1.1\,p_{d,int}\approx 91$~bar. The margin is thus set by the relief-device logic, not by the shell strength. % il prof a lezione ha detto che non serve 10% margin  per LOCA
-        \item External pressure (loss of primary coolant).\\
-        Here the load is the containment water at 75~bar, with the inside depressurised. An analogous margin is also required, for two reasons. First, the CPP is kept at the primary pressure in normal operation, so it is connected to the same pressurisation and overpressure-protection system, and its pressure can rise up to the same relief set pressure. Second, the external pressure is a design load like any other, and its design value must envelop he highest pressure the CPP can reach, not just its operating value. I therefore take $p_{d,ext}=83$~bar. The internal pressure is conservatively taken as zero, so the design differential is $\Delta p_{d,ext}=83$~bar. The Code's own safety factor on buckling is already inside the chart procedure (factor $B$ of NB-3133), so no further margin is added on top of this one.
-    \end{enumerate}
-    Using the same value on both sides, $p_d=83$~bar (8.3~MPa), gives a single consistent design pressure for the shell.
+  \item \textit{Internal pressure (loss of containment water).}
+  NB-7410 requires that the set pressure of at least one pressure relief device of
+  the primary system be not greater than the design pressure. At the same time, the
+  set pressure must be above the operating pressure by a margin that covers normal
+  pressure fluctuations, set-point tolerance and blowdown, to avoid spurious
+  lifting. A margin of about 10\% is typical for PWR primary systems, so we adopt
+  \[
+    p_{D,i} = 1.1\,p_{op} = 8.25~\text{MPa} \;\rightarrow\; 8.3~\text{MPa}.
+  \]
+  The margin is set by the relief-device logic, not by the shell strength.
+
+  \item \textit{External pressure (LOCA).}
+  No analogous margin is required. The CPP water is still and unpowered: no
+  physical mechanism can raise its pressure above the operating value while the
+  primary is depressurised and no relief device protects it from an overpressure
+  that cannot occur. Moreover, the safety factor against buckling is already built
+  into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be unduly
+  conservative and sizing against buckling is expensive. Hence
+  \[
+    p_{D,e} = p_{op} = 7.5~\text{MPa}, \qquad p_i = 0.
+  \]
 \end{enumerate}
+The two design pressures are specified separately (NB-3112.1(a)), and each is used
+in its own check: $p_{D,i}$ in the internal-pressure sizing, $p_{D,e}$ in the
+external-pressure (buckling) sizing.
 
 \section{Vessel Cylindrical Shell}
 In this part is studied the sizing of the vessel cylindrical shell under the design conditions, and verification under static load for the operating conditions of Service Level A.
@@ -257,11 +291,9 @@ liner (NB-3121 only asks for an extra thickness against thinning), but a corrosi
 allowance would not prevent the release of corrosion products into the coolant.
 The wetted surface is therefore clad with a 5~mm liner of austenitic stainless
 steel (SA-240 Type~304L), metallurgically bonded to the shell. The Code treats it
-as integrally bonded cladding (NB-3122). The low-carbon grade (L) is chosen
-because welding sensitizes standard Type~304, precipitating chromium carbides at
-the grain boundaries and exposing them to intergranular attack. When post-weld
-annealing is not possible, as for a liner welded onto a vessel, low-carbon 304L
-must be used~\cite{Glasstone}. No structural strength is attributed to the liner
+as integrally bonded cladding (NB-3122). The low-carbon grade (L) avoids sensitization during welding, i.e. chromium-carbide
+precipitation at the grain boundaries and the resulting intergranular
+attack~\cite{Glasstone}.No structural strength is attributed to the liner
 under the design conditions (NB-3122.1). Since its thickness is less than 10\% of
 the total wall thickness, it can be neglected in the Level~A stress analysis, but
 not in the thermal one (NB-3122.3).
@@ -271,23 +303,42 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
 \paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.8^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=425.0^\circ$C at $108~mm$ from the vessel inner surface, and decreases to $415.2^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is $416.5^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
 \paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=395.3^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $44~K$.
 
-
 \begin{table}[ht]
-  \centering
-  \caption{Characteristic temperatures ($^\circ$C).}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+  \captionof{table}{Characteristic temperatures ($^\circ$C).}
   \label{tab:T-profile}
   \begin{tabular}{lcc}
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 236.4 & -- \\
+    Wetted surface            & 236.4 & --- \\
     Vessel inner surface      & 280.8 & 236.8 \\
     Vessel outer surface      & 415.2 & 396.6 \\
     $T_{max}$ (position, mm)  & 425.0 (108) & 404.8 (114) \\
     $\bar T$ across vessel    & 416.5 & 395.3 \\
     \hline
   \end{tabular}
+  \end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\captionof{table}{Heat flux on the vessel shell (kW\,m$^{-2}$) without source.}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Without liner & With liner\\
+ \midrule
+ Inner surface & &\\
+ Outer surface & &\\
+ \bottomrule
+
+
+\end{tabular}
+\end{minipage}
 \end{table}
+
 
 \begin{figure}[htbp]
     \centering
@@ -296,8 +347,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \label{fig:T_r}
 \end{figure}
 
-
-\textbf{DA FARE}: The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=[\ldots]^\circ$C against $425.0^\circ$C from Z3ST ($[\ldots]\%$ difference), consistent with the neglected curvature.
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=^\circ$C against $425.0^\circ$C from Z3ST ($[\ldots]\%$ difference), consistent with the neglected curvature.
 
 Heat flux on Inner and outer without gammasource and compare it with the T profile with the liner
 
@@ -340,7 +390,7 @@ Design temperature & \dots & \dots \\
 
 \begin{enumerate}
     \item \textbf{Identify the criteria for the selection of the thermal shield material, with reference to its functional requirements.}\\
-    The thermal shield is a steel cylinder, coaxial to the core, that intercepts most of the gamma radiation before it reaches the vessel cylindrical shell. Since its faces see no significant pressure difference, its thickness is set by the shielding function only~\cite{Cumo}. The selection criteria follow from its functional requirements:
+    The thermal shield is a steel cylinder, coaxial to the core, that intercepts most of the gamma radiation before it reaches the vessel cylindrical shell. Since its faces see no significant pressure difference, its thickness is set by the shielding function only~\citep{Cumo}. The selection criteria follow from its functional requirements:
     \begin{enumerate}
         \item \textit{High attenuation coefficient $\mu$}, so that the required thickness ($\propto 1/\mu$) is small~\cite{Cumo}. In the energy range of reactor gammas the Compton effect dominates and the mass attenuation coefficient $\mu/\rho$ is nearly the same for all materials: shielding is mainly a matter of mass, hence high density is preferred~\cite{Lombardi}.
         \item \textit{High thermal conductivity}, to remove the heat deposited by the gammas with a small temperature rise~\cite{Cumo}.
@@ -446,9 +496,9 @@ Vessel thickness [mm] & \tnosh & \dots \\
 % ============================================================
 % ANNEX (max 2 pagine) - SOLO Part 4
 % ============================================================
+\renewcommand*{\bibfont}{\footnotesize}
+{\footnotesize \bibliography{References}}
 
-\bibliographystyle{unsrt}
-\bibliography{references_part3}
 \clearpage
 \appendix
 \section*{Annex -- Open points (Part 4)}
