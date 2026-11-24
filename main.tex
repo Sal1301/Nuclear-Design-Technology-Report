@@ -192,7 +192,7 @@ In this part is studied the sizing of the vessel cylindrical shell under the des
         \caption{Dimensioning for components under external pressure}
         \begin{tabular}{lcccccccccc}
         \toprule
-        T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m] \\
+        $t$ [m] & $D_o$ [m] & $L$ [m] & $L/D_o$ & $D_o/t$ & A & B [MPa] & $P_a$ [MPa] & Margin & $e$ [m] \\
         \midrule
         0.0695 & 3.149 & 8.050 & 2.556 & 45.309 & 0.0016 & 109 & 3.21  & -61\% & 0.024 \\
         0.139  & 3.288 & 8.096 & 2.462 & 23.655 & 0.0045 & 124 & 6.99  & -16\% & 0.042 \\
@@ -272,21 +272,11 @@ The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h})
 \subsection{Gamma heat source}
 \label{sec:gamma}
 
-\begin{figure}[htbp]
+\begin{figure}
     \centering
-    \begin{subfigure}[b]{0.45\linewidth}
-    \centering
-        \includegraphics[width=\textwidth]{Figures/Gamma_source.pdf}
-    \caption{Radial profile of the gamma heat source $q'''(r)$ across the liner and the vessel shell.}
+    \includegraphics[width=0.8\linewidth]{Figures/Gamma_source.pdf}
+\caption{Radial profile of the gamma heat source $q'''(r)$ across the liner and the vessel shell.}
     \label{fig:gamma_source}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.45\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/Temperature_shape_corrected.pdf}
-    \caption{Radial temperature profile across the liner and the vessel cylindrical shell, with and without volumetric gamma source.}
-    \label{fig:different_shape}
-    \end{subfigure}
 \end{figure}
 
 The gamma heat source decays as $q'''(r)=q'''_0\,e^{-\mu(r-a)}$, with
@@ -343,7 +333,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{Figures/Z3ST_noshield.pdf}
-    \caption{Radial temperature profile across liner and vessel (Z3ST), with and without liner.}
+    \caption{Radial temperature profile across liner and vessel (Z3ST), with and without liner, and without gamma sourrce.}
     \label{fig:T_r}
 \end{figure}
 
@@ -352,6 +342,16 @@ With the source, the profile exhibits an internal maximum, as the deposited powe
 
 \section{Closure of design and structural verification}
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
+
+\paragraph{External-pressure verification (NB-3133)} The check follows NB-3133.3 for $D_o/t \ge 10$, using the charts of ASME II-D, Subpart 3 (Figs. 3 and 4). With the liner carrying no load, the shell has inner radius $R_i = 1.505$ m and thickness $t = \tnosh$ mm, hence $D_o = 3.35$ m and $D_o/t = 19.7$. The unsupported length is defined as in NB-3133.2, with the supporting lines at one third of the head depth from the tangent line; assuming hemispherical heads, $L = 7.0 + 2\cdot\tfrac{1}{3}\cdot R_o = \ldots$ m and $L/D_o = \ldots$.
+
+Entering Fig. 3 with $L/D_o$ and $D_o/t$ gives $A = \ldots$, which depends on geometry only, so it is unchanged with respect to the tentative-temperature calculation. At the design temperature $T_d =$ \Tmeannosh$^\circ C$, obtained as the maximum through-thickness average metal temperature of the lined shell (NCA-2142.1(b), NB-3112.2), Fig. 4 gives $B = \ldots$ MPa and $E = \ldots$ GPa, interpolated between the adjacent temperature curves. The allowable external pressure is
+
+$$P_a = \frac{4B}{3\,(D_o/t)} = \ldots\ \text{MPa}$$
+
+Since $P_a = \ldots$ MPa $\ge P_{ext} = \ldots$ MPa, the tentative thickness of 170 mm is verified under external pressure at the actual design temperature, with a residual margin of $\ldots\,\%$. The increase of $T_d$ with respect to the tentative value lowers $B$ and $E$ and therefore $P_a$, but does not change the outcome of the check. 
+
+The thickness is therefore governed by external pressure and is consistent with the design temperature. The iteration on $t$ converges, but the design temperature and the peak metal temperature exceed the $370^\circ C$ limit of NB-1120/NB-3112.4, which no thickness change can fix. This motivates the use of the thermal shield.
 
 \subsection{Design temperature iteration}
 \subsection{Preliminary and Z3ST thermo-mechanical assessment}
@@ -421,7 +421,7 @@ Design temperature & \dots & \dots \\
 
     \textit{Shield thickness.} The gamma flux impinges on the inner surface of the shield~\cite{Homework}, which transmits the fraction $f=e^{-\mu s}$~\cite{Cumo,Lombardi}. The source at the wetted surface of the liner becomes
     \[
-        q'''_w(s)=B\,\phi\,E_\gamma\,\mu\;e^{-\mu s}=\qzero\,e^{-\mu s}~\si{\mega\watt\per\meter\cubed}.
+        q'''_w(s)=B\,\phi\,E_\gamma\,\mu\;e^{-\mu s}=\qzero\,e^{-\mu s}~\si{\mega\watt\per\meter\cubed}
     \]
     The vessel cylindrical shell ($t_v=\tnosh$~mm) is admissible when two conditions hold:
     \begin{enumerate}
@@ -439,7 +439,7 @@ Design temperature & \dots & \dots \\
     The temperature field was cross-checked against the closed-form slab solution~\cite{Cumo}.
     Without shield the script gives $T_{max}=433.5$~\si{\celsius}, against \Tmaxnosh~\si{\celsius} from Z3ST: the sizing is therefore slightly conservative. The temperature condition governs. It requires $f\le0.72$, i.e., rounding up, $s_{min}=\tsmin$~mm, while the stress condition is already satisfied at this thickness. The selected thickness is
     \[
-        s=\tts~\text{mm},
+        s=\tts~\text{mm}    
     \]
     about 3.6 times the minimum. The margin covers the approximations listed below and gives a shield shell that is mechanically sound for a component 7~m high and about 2.6~m in diameter, immersed in the coolant flow. The same value is adopted for each steel shield in the worked example of Cumo~\cite{Cumo}. With $s=\tts$~mm, 70\% of the gamma flux is absorbed in the shield (Tab.~\ref{tab:ts_sizing}). The final verification of the shielded vessel with Z3ST is reported in the next section.
 
@@ -451,9 +451,9 @@ Design temperature & \dots & \dots \\
     Quantity & $s=0$ & $s=s_{min}=\tsmin$~mm & $s=\tts$~mm \\
     \midrule
     Transmitted fraction $f=e^{-\mu s}$ & 1.000 & 0.715 & 0.301 \\
-    $q'''_0$ at shell inner surface [\si{\mega\watt\per\meter\cubed}] & \qlin & \qzerominsh & \qzerosh \\
-    $T_{max}$ shell [\si{\celsius}] (limit 370) & 433.5 & 367.4 & 272.2 \\
-    $\bar T$ shell [\si{\celsius}] & 409.2 & 350.6 & 265.7 \\
+    $q'''_0$ at wetted surface [\si{\mega\watt\per\meter\cubed}] & \qzero & \qzerominsh & \qzerosh \\
+    $T_{max}$ shell [\si{\celsius}] (limit 370) & \Tmaxnosh & 367.4 & 272.2 \\
+    $\bar T$ shell [\si{\celsius}] & \Tmeannosh & 350.6 & 265.7 \\
     Max thermal stress intensity [MPa] ($3S_m=550$) & 484 & 337 & 123 \\
     \bottomrule
     \end{tabular}
