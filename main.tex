@@ -359,9 +359,9 @@ so the internal-pressure check would still be satisfied.
 \subsection*{Preliminary and Z3ST thermo-mechanical assessment}
 Internal surface of the vessel 
 \begin{enumerate}
-    \item $\sigma_{z,max}=$ \SmaxZ MPa
-    \item $\sigma_{\theta,max}=$ \SmaxTheta MPa
-    \item $\sigma_{r}=$ \SmaxR MPa
+    \item $\sigma_{z,max}=$ \SmaxZ~MPa
+    \item $\sigma_{\theta,max}=$ \SmaxTheta~MPa
+    \item $\sigma_{r}=$ \SmaxR~MPa
 \end{enumerate}
 
 \begin{table}[H]\centering\small
@@ -437,15 +437,15 @@ With constant properties and fixed boundary conditions the heat equation is line
 \[
 T(x;f)=T_c(x)+f\,\big[T_\gamma(x)-T_c(x)\big]
 \]
-with $T_\gamma$ the Z3ST profile without shield (Sec.~\ref{sec:temp_profile}). At the position of the maximum, $x_m=106$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.9^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
+with $T_\gamma$ the Z3ST profile without shield (\textit{\nameref{sec:temp_profile}}). At the position of the maximum, $x_m=106$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.9^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
 \[
 f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.9)/(\Tmaxnosh-202.9),3)}
 \qquad\Rightarrow\qquad
 s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.9)/(\Tmaxnosh-202.9))/24,1)}\ \text{mm}
 \]
-This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (Sec.~\ref{sec:radius}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary script \texttt{shield\_thickness.py}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (\textit{\nameref{sec:radius}}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary script \texttt{shield\_thickness.py}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
-We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in the next section.
+We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in \textit{\nameref{sec:shielded}}.
 
 \paragraph{One or two shields} Two shields of $s/2$ each give the same total attenuation $e^{-\mu s}$ as one shield of thickness $s$, so the vessel is not affected \cite{Cumo}. They only lower the temperature inside each shield. A single \tts{} mm shield, cooled on both faces ($h_{in}=h_{out}=9163$ W/m$^2$K), already reaches only $220^\circ$C, 6 K above the coolant, with a thermal stress intensity of 8 MPa. Two 7.5 mm shields would bring these to $216^\circ$C and 2 MPa, at the cost of a second component, more supports and narrower channels. A single shield is therefore adopted.
 
@@ -466,6 +466,7 @@ The Reynolds numbers ($0.6$--$5\cdot10^6$) exceed the range of the McAdams frict
 Since the thermal effect is negligible, the position is set by the other criteria. A smaller radius gives a lighter and cheaper shield, but brings it closer to the core, where the flux is higher. Narrow gaps raise the risk of flow-induced vibrations, complicate supports and in-service inspection, and must accommodate the differential thermal expansion of barrel, shield and vessel. Cumo also suggests keeping a coolant gap between shield and vessel, to keep the vessel cold \cite{Cumo}. The shield is therefore placed in the middle of the annulus, with two channels of 117.5 mm: the flow divides almost equally (47.6\% in the inner channel) and $h_{in}=h_{out}=9163$ W/m$^2$K.
 % ------------------------------------------------------------
 \subsection*{Vessel protected by the thermal shield}
+\label{sec:shielded}
 \begin{table}[H]\centering\small
 \caption{Comparison with and without thermal shield.}
 \begin{tabular}{lcc}
@@ -500,8 +501,28 @@ Vessel thickness [mm] & \tnosh & \dots \\
 \section*{Annex -- Open points (Part 4)}
 \addcontentsline{toc}{section}{Annex}
 \subsection*{Point 1: Corrosion analysis}
-\dots
+\assump{Slab geometry \cite{Cumo}; $h_{in}=h_{out}=9163$ W/m$^2$K on both faces \cite{G3}; same $\mu$ for all steels \cite{Homework}; SA-240 304 takes the properties of 304L in Table~1, since Section~II-D lists both grades in the same thermal-expansion, conductivity and modulus tables \cite{ASME3}; uniform in-plane strain through the thickness (bending restrained by the cylinder) and zero net force; cladding stress-free at 20~$^\circ$C (upper bound).}
 
+\paragraph{What does not change.} All steels have the same attenuation coefficient \cite{Homework}, so the flux reaching the vessel depends only on the total steel thickness of the shield. Protecting the shield affects the vessel only if it adds thickness. In both options the shield stays far below its temperature limit.
+
+\paragraph{Option A: clad shield.} Both faces are wetted, so both are clad with 5~mm of 304L, as the vessel, on the \tts{}~mm ferritic base (25~mm in total). The cladding is 40\% of the thickness, above the 10\% of NB-3122.3, so it enters both the thermal and the stress analysis \cite{ASME3}. The low conductivity of 304L raises $T_{max}$ by about 10~K. The main new load is the differential expansion between 304L ($\alpha=1.93\cdot10^{-5}$~K$^{-1}$) and SA-533~B ($1.54\cdot10^{-5}$~K$^{-1}$): heating from 20~$^\circ$C gives up to 128~MPa in the cladding and 80~MPa in the base metal. The Code classifies the thermal stress in a cladding with a different expansion coefficient as a local thermal stress, i.e.\ a peak stress (F), relevant only to fatigue (NB-3213.13(b)(3), Table~NB-3217-1) \cite{ASME3}: the $P+Q\le3S_m$ check is not affected, but a fatigue analysis of the cladding is required. The extra 10~mm of steel lower the transmitted fraction from 0.70 to 0.55, and the vessel $T_{max}$ drops from about 356 to 323~$^\circ$C. If this margin is not wanted, a 10~mm base with 2.5~mm claddings keeps the total at 15~mm and leaves the vessel unchanged.
+
+\paragraph{Option B: austenitic shield.} A 15~mm SA-240 304 shield gives the same attenuation, so the vessel is unchanged. Its thermal-stress index $\alpha E/[k(1-\nu)]$ is $2.39\cdot10^5$~Pa\,m/W, 2.3 times that of SA-533~B \cite{Glasstone}: $T_{max}$ rises only from 220 to 223~$^\circ$C, while the thermal stress intensity grows from 8 to 19~MPa. The limit is $3S_m=377$~MPa ($S_m=126$~MPa at 223~$^\circ$C, Section~II-D, Table~2A) \cite{ASME3}, and the temperature limit rises to 425~$^\circ$C (NB-1120) \cite{Homework}. The drawbacks are metallurgical. Type 304 is not a low-carbon grade: welding can sensitize it and cause intergranular attack along the welds in water, so a post-weld solution anneal or a low-carbon grade is needed \cite{Glasstone}. Austenitic steels are also more susceptible than ferritic ones to stress-corrosion cracking, especially with chlorides in the water \cite{Glasstone}. Finally, the larger $\alpha$ makes the shield grow radially about 1~mm more than a ferritic one from 20~$^\circ$C; the 117.5~mm gaps absorb this, but the supports must allow it.
+
+\begin{table}[H]\centering\small
+\caption{Thermal shield options (Level A, steady state).}
+\begin{tabular}{lccccc}
+\toprule
+Option & Steel [mm] & $T_{max}$ [$^\circ$C] & SI, gradient [MPa] & $3S_m$ [MPa] & Vessel $T_{max}$ [$^\circ$C]\\
+\midrule
+SA-533 B, unprotected & 15 & 220 & 8 & 550 & 356\\
+A: 304L / SA-533 B / 304L & 5+15+5 & 231 & 33 (clad), 9 (base) & 317 (clad), 550 & 323\\
+B: SA-240 304 & 15 & 223 & 19 & 377 & 356\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Outcome.} Both options are admissible with large margins, and neither requires a change to the vessel. Option~B is a single material with no bonded interface, but it doubles the thermal stress and requires control of sensitization at the welds. Option~A keeps a ferritic base matched to the vessel, at the cost of a bimetallic component whose cladding must be checked for fatigue.
 \subsection*{Point 6: Slab solution comparison}
 \begin{wrapfigure}[12]{r}{0.45\textwidth}
     \vspace{-40pt} 
