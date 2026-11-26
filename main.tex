@@ -357,15 +357,19 @@ so the internal-pressure check would still be satisfied.
 
 
 \subsection*{Preliminary and Z3ST thermo-mechanical assessment}
+\begin{enumerate}
+    \item $\sigma_{z,max}=\$
+\end{enumerate}
+
 \begin{table}[H]\centering\small
 \caption{Stress verification, Service Level A (no shield).}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-Quantity & Computed [MPa] & Limit [MPa] & Margin \\
+Quantity & Computed [MPa] & Limit [MPa] & Value [MPa]& Margin \\
 \midrule
-$P_m$ & \dots & $S_m$ & \dots \\
-$P_L+P_b$ & \dots & $1.5S_m$ & \dots \\
-$P_L+P_b+Q$ & \dots & $3S_m$ & \dots \\
+$P_m$ & \dots & $S_m$ & \dots & \dots \\
+$P_L+P_b$ & \dots & $1.5S_m$ & \dots & \dots\\
+$P_L+P_b+Q$ & \dots & $3S_m$ & \dots & \dots\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -492,11 +496,22 @@ Vessel thickness [mm] & \tnosh & \dots \\
 \appendix
 \section*{Annex -- Open points (Part 4)}
 \addcontentsline{toc}{section}{Annex}
-
-\subsection*{Point X: \dots}
+\subsection*{Point 1: Corrosion analysis}
 \dots
 
-\subsection*{Point Y: \dots}
-\dots
+\subsection*{Point 6: Slab solution comparison}
+\begin{wrapfigure}[12]{r}{0.45\textwidth}
+    \vspace{-40pt} 
+    \centering
+    \includegraphics[width=0.42\textwidth]{Figures/Slab_Check.pdf}
+    \vspace{-20pt} 
+\end{wrapfigure}
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($4.1^\circ C$ difference). Thus we can say that the slab solution is not conservative since it estimate a maximum temperature lower then the one obtained from the code. Why this happens?\par
+The source is the same in both models: $q'''(r)=q_0'''\cdot e^{-\mu(r-a)}$. Moreover the outer side is nearly adiabatic and the heat leaves mainly through the inner (wetted) side. Let's analyze the two heat fluxes:
+\[
+q_{slab}''(x)=\int_x^tq_o'''e^{-\mu x'}dx' \hspace{2cm} q_{cylinder}''(r)=\frac{1}{r}\int_r^bq'''(r')r'dr'=\int_r^bq'''(r')\cdot\frac{r'}{r}\ dr'
+\]
+where $b$ is the outer radius of the vessel. The two equations are equivalent, except for the term $\frac{r'}{r}$. Since $\frac{r'}{r}>1$ for every $r'>r$, the cylinder has more material and therefore more heat deposited behind each point than the slab. Since the flux $q''$ is larger also the temperature gradient is larger: recall that $\frac{dT}{dr}=-\frac{q''}{k}$. This explain the higher maximum temperature and average temperature observed.\par
+We have shown why the slab is not a conservative solution. The conclusion would reverse if the heat was removed on the outer side because then the area ratio would be opposite.
 
 \end{document}
