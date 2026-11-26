@@ -17,6 +17,7 @@
 \usepackage[super]{natbib}
 \usepackage{subcaption}
 \usepackage{wrapfig}
+\usepackage{xfp}
 \bibliographystyle{plain}
 
 
@@ -62,24 +63,31 @@ $t_v=\dots$~mm, design temperature $T_d=\dots$~\si{\celsius}, thermal shield thi
 $t_{ts}=\dots$~mm, maximum thermal stress $\dots$~MPa.
 \end{abstract}
 
-\section{Preliminary Questions}
+\section*{Part 0 - Preliminary Questions}
 \paragraph{ASME Section/Division and creep.}  
-We need to use ASME BPVC Section III, Division 1, Subsection NB (Class 1 Components), supported by:
+We use ASME BPVC Section~III, Division~1, Subsection~NB (Class~1 Components),
+because the RPV is part of the reactor coolant pressure boundary (Safety
+Class~1); Section~VIII does not apply to nuclear components. Subsection~NB is
+supported by:
     \begin{enumerate}
-        \item NCA (general requirements, design specification and design report);
-        \item Section II, Part D (material properties and allowable stress values);
-        \item Section III, Appendix I (design fatigue curves);
-        \item Appendix G (protection against non-ductile failure)
+        \item NCA (general requirements, design specification and design report).
+        \item Section II, Part D (material properties and allowable stress values).
+        \item Section III, Appendix I (design fatigue curves).
+        \item Appendix G (protection against non-ductile failure).
     \end{enumerate}
-    % Assumed not creep-governed: è un assunzione da verificare a posteriori
-    The design is not creep-governed because the temperature stays below the creep range for the material (ferritic steels start to creep above about 370 °C, austenitic steels above about 425 °C). Section III Division 1 Subsection NB is explicitly limited to temperatures below this range, so the allowable stresses are time-independent. The vessel’s life-limiting mechanisms are instead:
+    The design is assumed not to be creep-governed: this requires the metal
+temperature to stay everywhere below the applicability limit of Subsection NB
+for ferritic steels, 370~\textdegree C (700~\textdegree F; NB-1120, NB-3112.4),
+which is checked in Part~2 and may require a thermal shield. Above this limit
+Division~5 would apply; below it the allowable stresses are time-independent.
+The vessel's life-limiting mechanisms are instead:
     \begin{enumerate}
-        \item Fatigue from thermal and pressure transients;
-        \item Neutron irradiation embrittlement of the beltline (a fracture-toughness issue, not a creep issue), handled via Appendix G and, in service, Section XI % Division 1 assumes ductile behaviour, so the minimum temperature must stay above the NDT, including the irradiation shift. A neutron shield is needed (not sized here)
-        \item Corrosion and environmental effects
+        \item Fatigue from thermal and pressure transients.
+        \item  Neutron irradiation embrittlement of the beltline, i.e. the upward shift of the NDT temperature (a fracture-toughness issue, not a creep issue): since Division~1 assumes ductile behaviour, the metal must stay above the NDT temperature, and a neutron shield is needed (not sized here). 
+        \item Corrosion and environmental effects.
         \end{enumerate}
     
-    Because the vessel is not creep-governed, we use the design stress intensity, Sm, from Section II Part D (Table 2A for these ferritic materials). There is no time-dependent allowable (no St, Smt, or rupture-based limits).
+    Because the vessel is assumed not creep-governed, we use the design stress intensity, Sm, from Section II Part D (Table 2A for these ferritic materials). There is no time-dependent allowable.
 
 \paragraph{Design pressure and design temperature.}
 In normal operation the inside and the outside of the vessel are at the same
@@ -96,144 +104,130 @@ differences. Pressures are gauge (NB-3112.1(b)).
   %
   The inside depressurises ($p_i = 0$), while the still CPP water stays at
   7.5~MPa. The shell is loaded by external pressure and the relevant check is
-  buckling (NB-3133). Design pressure: $p_{D,e} = p_{op} = 7.5$~MPa (no margin, see question~3).
+  buckling (NB-3133). Design pressure: $p_{D,e} = p_{op} = 7.5$~MPa (no margin, see Design pressure margin).
 
   \item \textit{Loss of containment water.}
   The CPP is emptied ($p_e = 0$), while the primary coolant remains at the
   operating pressure or slightly above it. The shell is loaded by internal
   pressure, and NB-3324.1 and NB-3221 apply. Design pressure:
-  $p_{D,i} = 1.1\,p_{op} = 8.25$~MPa $\rightarrow$ 8.3~MPa, i.e.\ 10\% above the
-  operating pressure (see question~3).
+  $p_{D,i} = 1.1\,p_{op} = 8.25$~MPa, i.e.\ 10\% above the
+  operating pressure (see Design pressure margin).
 \end{enumerate}
-The static head of the CPP water ($\approx 0.1$~bar) is negligible.
-    The design temperature is defined by the code in the following sections:
-    \begin{enumerate}
-        \item NCA-2142.1(b)\\
-        The specified Design Temperature shall not be less than the expected maximum mean metal temperature through the thickness of the part considered for which Level A Service Limits are specified. Where a component is heated by trace heating, such as induction coils, jacketing, or by internal heat generation, the effect of such heat input shall be considered in establishing the Design Temperature. The Design Temperature shall consider control system error and system configuration effects.
-        \item NB-3112.2(a)\\
-        The specified Design Temperature shall be established in accordance with NCA-2142.1(b). It shall be used in computations involving the Design Pressure and coincidental Design Mechanical Loads. The actual metal temperature at the point under consideration shall be used in all computations where the use of the specified service pressure is required.
-        \item NB-3112.2(c)\\
-        Where a component is heated by tracing, induction coils, jacketing, or internal heat generation, the effect of such heating shall be incorporated in the establishment of the Design Temperature.
-    \end{enumerate}
-    Gamma radiation internal heat generation must be considered because acts as an internal heat source due to the interacction of gamma radiation with structural metal altering the thermal gradient and elevating the Mean Metal Temperature through the thickness. Since allowable design stress intensity values decrease as temperature increases, omitting gamma-induced heat generation would lead to an underestimated Mean Metal Temperature and an incorrectly specified Design Temperature.
+The static head of the CPP water ($\approx 0.1$~bar) is negligible. \\
+
+The design temperature is not set by these scenarios. According to
+NCA-2142.1(b) and NB-3112.2(a), it shall not be less than the maximum, over the
+axial slices, of the mean metal temperature through the thickness under Level~A
+conditions; it is used in the computations involving the design pressures,
+whereas the Level~A verification uses the actual metal temperature. Being
+defined on the temperature profile, it is fixed iteratively (tentative value
+$\rightarrow$ thickness $\rightarrow$ thermal analysis $\rightarrow$ mean
+temperature). The effect of internal heat generation must be included
+(NCA-2142.1(b), NB-3112.2(c)), and this is our case: the absorption of gamma
+radiation gives an exponential heat source in the wall, so the profile is no
+longer logarithmic, the maximum moves inside the wall and the mean temperature
+rises considerably. Neglecting it would underestimate the design temperature
+and could hide two critical effects: the metal temperature could exceed the
+370~\textdegree C limit of Division~1, and the factor $B$ of the external-pressure
+chart, which governs the sizing, decreases with temperature. (For SA-533
+Grade~B, $S_m = S_u/3$ is almost constant up to about 395~\textdegree C, so the
+internal-pressure check is less sensitive.)
+   
 
     \paragraph{Design pressure margins.}
-    \begin{enumerate}
-    \item \textit{Internal pressure (loss of containment water).}
-    NB-7410 requires that the set pressure of at least one pressure relief device of
-    the primary system be not greater than the design pressure. At the same time, the
-    set pressure must be above the operating pressure by a margin that covers normal
-    pressure fluctuations, set-point tolerance and blowdown, to avoid spurious
-    lifting. A margin of about 10\% is typical for PWR primary systems, so we adopt
-    \[
-    p_{D,i} = 1.1\,p_{op} = 8.25~\text{MPa} 
-    \]
-    The margin is set by the relief-device logic, not by the shell strength.
-
-    \item \textit{External pressure (LOCA).}
-    No analogous margin is required. The CPP water is still and unpowered: no
-    physical mechanism can raise its pressure above the operating value while the
-    primary is depressurised and no relief device protects it from an overpressure
-    that cannot occur. Moreover, the safety factor against buckling is already built
-    into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be unduly
-    conservative and sizing against buckling is expensive. Hence
-    \[
-    p_{D,e} = p_{op} = 7.5~\text{MPa}, \qquad p_i = 0.
-    \]
-    \end{enumerate}
+\textit{Internal pressure (loss of containment water).}
+NB-7410 requires that the set pressure of at least one pressure relief device of the primary system be not greater than the design pressure. At the same time, the set pressure must be above the operating pressure by a margin that covers normal pressure fluctuations, set-point tolerance and blowdown, to avoid spurious lifting. A margin of about 10\% is typical for PWR primary systems, so we adopt
+\[
+p_{D,i} = 1.1\,p_{op} = 8.25~\text{MPa} 
+\]
+The margin is set by the relief-device logic, not by the shell strength.\\
+\textit{External pressure (LOCA).} No analogous margin is required. The CPP water is still and unpowered: no physical mechanism can raise its pressure above the operating value while the primary is depressurised and no relief device protects it from an overpressure that cannot occur. Moreover, the safety factor against buckling is already built into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be undubly conservative and sizing against buckling is expensive. Hence
+\[
+p_{D,e} = p_{op} = 7.5~\text{MPa}, \qquad p_i = 0.
+\]
 The two design pressures are specified separately (NB-3112.1(a)), and each is used
 in its own check: $p_{D,i}$ in the internal-pressure sizing, $p_{D,e}$ in the
 external-pressure (buckling) sizing.
 
-\end{enumerate}
-\section{Vessel Cylindrical Shell}
-In this part is studied the sizing of the vessel cylindrical shell under the design conditions, and verification under static load for the operating conditions of Service Level A.
-\begin{enumerate}
-    \item \textbf{Select the Quality Group, the Safety Class and the Seismic Category of the vessel.}\\
-    The quality group chosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class chosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. In this class all the components of the primary circuit are included. The seismic category chosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
-    \item \textbf{Select the design pressure for the vessel, consistently with your answers to Part 0, and assume a tentative design temperature.}\\
-    In agreement with Part~0, two design pressures are specified:
+\section*{Part 1 - Vessel Cylindrical Shell}
+\paragraph{Quality Group, Safety Class and the Seismic Category}
+The quality group chosen for the component is Quality Group A: in U.S. nuclear reactor regulation it represents the highest tier of quality and safety classification for components. The safety class chosen is Safety Class 1: refers to the highest-priority structures, systems, and components that are vital for preventing accidents, shutting down the reactor, and containing radioactive material. In this class all the components of the primary circuit are included. The seismic category chosen is Seismic Category 1: it refers to Structures, Systems, and Components that must remain functional during and after a Safe-Shutdown Earthquake.
+
+\paragraph{Design pressure}
+In agreement with Part~0, two design pressures are specified:
 \[
-  p_{D,i} = 8.25~\text{MPa}\  \qquad
-  p_{D,e} = 7.5~\text{MPa}\ 
+p_{D,i} = 8.25~\text{MPa}\  \qquad
+p_{D,e} = 7.5~\text{MPa}\ 
 \]
-    The tentative design temperature is choosen as:
+The tentative design temperature is choosen as:
+\[
+T_{design}=350 ^\circ
+\]
+This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$ limit of NB-1120 and NB-3112.4.
+
+\subsection*{Tentative thickness of the cylindrical shell}
+    \paragraph{Thickness required under internal pressure} The formula stated in the ASME code is:
     \[
-    T_{design}=350 ^\circ
+    t=\frac{p_{D,i}\cdot R_w}{S_m-0.5\cdot p_{D,i}}
     \]
-    This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$ limit of NB-1120 and NB-3112.4.
-    \item \textbf{Find the tentative thickness of the cylindrical shell, reporting the three following steps separately:}
-    \begin{enumerate}
-        \item \textbf{The thickness required under internal pressure, following the procedure of ASME III, Division 1, NB‐3324.1.}\\
-        The formula stated in the ASME code is:
-        \[
-        t=\frac{p_{D,i}\cdot R_i}{S_m-0.5\cdot p_{D,i}}
-        \]
-        where $P$ is the design pressure, $R_i$ is the internal radius and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285~\text{MPa}$ while $S_u(T)=const.=550~\text{MPa} $ and so:
-        \[
-        S_m=\min\left(\frac{S_u}{3},\frac{2S_y}{3}\right)=183.3~\text{MPa}
-        \]
-        Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_i=1,500\ m$ we obtain:
-        \[
-        t=\frac{8.25~\text{MPa}\cdot 1.500\ m}{183.3~\text{MPa}-4.15~\text{MPa}}\approx69\ mm
-        \]
+    where $P$ is the design pressure, $R_w$ the wetted radius (inner face of the liner) and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285~\text{MPa}$ while $S_u(T)=const.=550~\text{MPa} $ and so:
+    \[
+    S_m=\min\left(\frac{S_u}{3},\frac{2S_y}{3}\right)=183.3~\text{MPa}
+    \]
+    Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_w=1,500\ m$ we obtain:
+    \[
+    t=\frac{8.25~\text{MPa}\cdot 1.500\ m}{183.3~\text{MPa}-4.15~\text{MPa}}\approx69\ mm
+    \]
+    \paragraph{Thickness required under external pressure} We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): 
+    \[
+    L=7\ m +\frac{1}{3}\cdot \frac{D_o}{2}\cdot 2=7\ m+\frac{1}{3}\cdot D_o
+    \]
+    where $D_o$ is the outer diameter. To account for tolerances we consider NB-4221.1 that gives a way to calculate the \textit{maximum difference in cross sectional diameters}:
+    \[
+    \Delta t\ [mm]=\min\left(  \frac{D\ [mm]+1250}{200},\frac{D[mm]}{100}\right)=21.3\ mm
+    \]
+    The maximum plus or minus deviation from the true
+    circular shall not exceed the maximum permissible deviation obtained from Fig. NB-4221.2(a)-1. This value is computes as $e$ in the following table.
+    \begin{table}[H]\centering\small
+    \caption{Dimensioning under external pressure}
+    \begin{tabular}{lcccccccccc}
+    \toprule
+    T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m]\\
+    \midrule
+    0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 109 & 3,21  & -57\% & 0,024 \\
+    0,139  & 3,288 & 8,096 & 2,462 & 23,655 & 0,0045 & 124 & 6,99  & -7\%  & 0,042 \\
+    0,15   & 3,31  & 8,103 & 2,448 & 22,067 & 0,0052 & 126 & 7,61  & 1\%   & 0,045 \\
+    0,155  & 3,32  & 8,107 & 2,442 & 21,419 & 0,0054 & 127 & 7,91  & 5\%   & 0,047 \\
+    0,16   & 3,33  & 8,110 & 2,435 & 20,812 & 0,0056 & 127 & 8,14  & 9\%   & 0,048 \\
+    0,165  & 3,34  & 8,113 & 2,429 & 20,242 & 0,0058 & 127 & 8,37  & 12\%  & 0,050 \\
+    0,17   & 3,35  & 8,117 & 2,423 & 19,706 & 0,006  & 128 & 8,66  & 15\%  & 0,051 \\
+    0,2    & 3,41  & 8,137 & 2,386 & 17,050 & 0,0075 & 131 & 10,24 & 37\%  & 0,060 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    The factor $B$ is taken from the tabular values of Fig. CS-5 (Table CS-5) on the 345~$^\circ$C curve, the highest available, since the tentative design temperature of 350~$^\circ$C lies above it, with logarithmic interpolation in $A$. The allowable pressure is $p_a=4B/(3D_o/t)$.\\
+    The tolerances do not enter the chart procedure: they are a fabrication requirement that guarantees its validity (ASME II-D, 3-500(a)(4)). Anyway, the tolerance requisites are satisfied by all the values computed:
+    \[
+    e\geq\Delta t
+    \]
+    Thus we have no concern for what regard tolerances.
+    The acceptable thickness are the ones with an acceptable pressure higher than the design pressure and so with a positive margin, defined as:
+    \[
+    \text{margin}=\frac{p_a-p_{D,e}}{p_{D,e}}
+    \]
+    The value of thickness giving acceptable results are $150\ mm$, $155\ mm$ and $160\ mm$ but we can't choose the first two due to the margin, which is too small. Then the choosen thickness for the following is:
+    \[
+    t=\text{\tnosh} \ mm
+    \]
+    \paragraph{Tentative thickness of the vessel cylindrical shell} From item 3a and item 3b we obtain two value of thickness, respectively accounting for the internal pressure and external pressure. We see that the second one is greater, meaning that the sizing of the vessel is external pressure dominated. The choosen value of thickness is then:
+    \[
+    t=\text{\tnosh}\ mm
+    \]
 
-        \item \textbf{The thickness required under external pressure, following the procedure of ASME III, Division 1, NB‐3133, with the external‐pressure charts of ASME BPVC Section II, Part D (2010), Subpart 3 (Figs. 3 and 4 in the Annex). Define the unsupported length L as NB‐3133.2 does, and state what you assume for the heads, which Fig. 1 draws only schematically. Report the geometrical ratios used to enter the charts, the factors A and B you obtain, and the resulting allowable external pressure. Take into account the fabrication tolerances on the shape of the shell: state the value you assume and whether it enters the chart procedure.}\\
-        We assume two hemispherical heads with no stiffening rings. Then $L$ is the head tangent distance plus one-third of the depth of each head (NB-3133.2): 
-        \[
-        L=7\ m +\frac{1}{3}\cdot \frac{D_o}{2}\cdot 2=7\ m+\frac{1}{3}\cdot D_o
-        \]
-        where $D_o$ is the outer diameter. To account for tolerances we consider NB-4221.1 that gives a way to calculate the \textit{maximum difference in cross sectional diameters}:
-        \[
-        \Delta t\ [mm]=\min\left(  \frac{D\ [mm]+1250}{200},\frac{D[mm]}{100}\right)=21.3\ mm
-        \]
-        The maximum plus or minus deviation from the true
-        circular shall not exceed the maximum permissible deviation obtained from Fig. NB-4221.2(a)-1. This value is computes as $e$ in the following table.
-        \begin{table}[H]\centering\small
-        \caption{Dimensioning under external pressure}
-        \begin{tabular}{lcccccccccc}
-        \toprule
-        T [m] & $D_o$ [m] & L [m] & L/$D_o$ & $D_o$/T & A & B [MPa] & $P_a$ [MPa] & Margin & e [m]\\
-        \midrule
-        0,0695 & 3,149 & 8,050 & 2,556 & 45,309 & 0,0016 & 109 & 3,21  & -57\% & 0,024 \\
-        0,139  & 3,288 & 8,096 & 2,462 & 23,655 & 0,0045 & 124 & 6,99  & -7\%  & 0,042 \\
-        0,15   & 3,31  & 8,103 & 2,448 & 22,067 & 0,0052 & 126 & 7,61  & 1\%   & 0,045 \\
-        0,155  & 3,32  & 8,107 & 2,442 & 21,419 & 0,0054 & 127 & 7,91  & 5\%   & 0,047 \\
-        0,16   & 3,33  & 8,110 & 2,435 & 20,812 & 0,0056 & 127 & 8,14  & 9\%   & 0,048 \\
-        0,165  & 3,34  & 8,113 & 2,429 & 20,242 & 0,0058 & 127 & 8,37  & 12\%  & 0,050 \\
-        0,17   & 3,35  & 8,117 & 2,423 & 19,706 & 0,006  & 128 & 8,66  & 15\%  & 0,051 \\
-        0,2    & 3,41  & 8,137 & 2,386 & 17,050 & 0,0075 & 131 & 10,24 & 37\%  & 0,060 \\
-        \bottomrule
-        \end{tabular}
-        \end{table}
-        The factor $B$ is taken from the tabular values of Fig. CS-5 (Table CS-5) on the 345~$^\circ$C curve, the highest available, since the tentative design temperature of 350~$^\circ$C lies above it, with logarithmic interpolation in $A$. The allowable pressure is $p_a=4B/(3D_o/t)$.\\
-        The tolerances do not enter the chart procedure: they are a fabrication requirement that guarantees its validity (ASME II-D, 3-500(a)(4)). Anyway, the tolerance requisites are satisfied by all the values computed:
-        \[
-        e\geq\Delta t
-        \]
-        Thus we have no concern for what regard tolerances.
-        The acceptable thickness are the ones with an acceptable pressure higher than the design pressure and so with a positive margin, defined as:
-        \[
-        \text{margin}=\frac{p_a-p_{D,e}}{p_{D,e}}
-        \]
-        The value of thickness giving acceptable results are $150\ mm$, $155\ mm$ and $160\ mm$ but we can't choose the first two due to the margin, which is too small. Then the choosen thickness for the following is:
-        \[
-        t=\text{\tnosh} \ mm
-        \]
-        This gives us a greater margin and adopt a "rounded up" number, more common in industrial fabrications.
-        \item \textbf{Select the tentative thickness of the vessel cylindrical shell, choosing between the thickness obtained at item 3a and the thickness obtained at item 3b.}\\
-        From item 3a and item 3b we obtain two value of thickness, respectively accounting for the internal pressure and external pressure. We see that the second one is greater, meaning that the sizing of the vessel is external pressure dominated. The choosen value of thickness is then:
-        \[
-        t=\text{\tnosh}\ mm
-        \]
-    \end{enumerate}
-\end{enumerate}
 
-\section{Thermal analysis of the lined vessel}
+
+\subsection*{Heat transfer coefficients}
 \assump{Natural convection with $\Delta T=30$~K, 1D radial conduction, Z3ST model.}
-
-\subsection{Heat transfer coefficients}
-
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -272,7 +266,7 @@ $U_2=1/R_{tot}$ & \multicolumn{2}{c}{\Utwo \si{\watt\per\meter\squared\per\kelvi
 \end{table}
 The McAdams correlation is applied outside its validity range (Tab. \ref{tab:h}). However, natural convection accounts for only \percRfilm\% of the total thermal resistance between the vessel outer surface and the containment water (Tab. \ref{tab:U}). Thus, even assuming an error of a factor 2 on $h_2$, $U_2$ moves by \movingUtwo\%, which is negligible for the following analysis.
 
-\subsection{Gamma heat source}
+\subsection*{Gamma heat source}
 \label{sec:gamma}
 \begin{wrapfigure}[12]{r}{0.45\textwidth}
     \vspace{-40pt} 
@@ -289,7 +283,7 @@ at the shell inner surface and \qend~\si{\mega\watt\per\meter\cubed} at the inte
 is optically thick ($\mu t=~$\mut): the heat generation is deposited mostly in the inner part of the shell, causing a strong temperature gradient across the wall.
 
 
-\subsection{Temperature profile}
+\subsection*{Temperature profile} 
 \label{sec:temp_profile}
 \paragraph{Why the liner?}
 The vessel shell is made of a ferritic low-alloy steel (SA-533 Grade~B Class~1),
@@ -313,8 +307,8 @@ not in the thermal one (NB-3122.3).
 
 The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
-\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.8^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=425.0^\circ$C at $108~mm$ from the vessel inner surface, and decreases to $415.2^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is $416.5^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
-\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=395.3^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $44~K$.
+\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at $106~mm$ from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=402.2^\circ$C, $\bar T=392.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
 
 \begin{table}[ht]
 \centering
@@ -325,11 +319,11 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 236.4 & --- \\
-    Vessel inner surface      & 280.8 & 236.8 \\
-    Vessel outer surface      & 415.2 & 396.6 \\
-    $T_{max}$ (position, mm)  & 425.0 (108) & 404.8 (114) \\
-    $\bar T$ across vessel    & 416.5 & 395.3 \\
+    Wetted surface            & 236.3 & --- \\
+    Vessel inner surface      & 280.5 & 236.7 \\
+    Vessel outer surface      & 414.3 & 395.2 \\
+    $T_{max}$ (position, mm)  & \Tmaxnosh (106) & 402.2 (111) \\
+    $\bar T$ across vessel    & \Tmeannosh & 392.5 \\
     \hline
   \end{tabular}
 \end{table}
@@ -342,24 +336,28 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \label{fig:T_r}
 \end{figure}
 
-The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($1.5^\circ C$ difference), consistent with the neglected curvature.\par
-With the source, the profile exhibits an internal maximum, as the deposited power is removed both towards the primary fluid and, through the thermal insulation, towards the CPP water. Without the source, the profile is monotonic and the metal stays close to the primary fluid temperature, with heat fluxes of $-3.47$~kW\,m$^{-2}$ and $3.47$~kW\,m$^{-2}$ at the inner and outer surfaces of the shell, respectively, entirely set by the thermal resistance of the insulation. The comparison shows that the thermal load on the vessel is dominated by gamma heating rather than by the primary-fluid/CPP temperature difference.
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($1^\circ C$ difference), consistent with the neglected curvature.\par
+With the source, the profile exhibits an internal maximum, as the deposited power is removed both towards the primary fluid and, through the thermal insulation, towards the CPP water. Without the source, the profile is monotonic and the metal stays close to the primary fluid temperature, with heat fluxes of $-3.49$~kW\,m$^{-2}$ and $3.49$~kW\,m$^{-2}$ at the inner and outer surfaces of the shell, respectively, entirely set by the thermal resistance of the insulation. The comparison shows that the thermal load on the vessel is dominated by gamma heating rather than by the primary-fluid/CPP temperature difference.
 
-\section{Closure of design and structural verification}
+\subsection*{Closure of design and structural verification}
+\label{sec:closure}
+
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
+\paragraph{Design temperature.} The design temperature is the maximum mean metal temperature through the thickness of the lined shell (Part~0): $T_d = \bar T=$ \Tmeannosh$^\circ C$, much higher than the tentative 350~°C, which neglected the iteration with the thermal analysis. Both checks of item~3 are repeated at this temperature.
 
-\paragraph{External-pressure verification (NB-3133)} The check follows NB-3133.3 for $D_o/t \ge 10$, using the charts of ASME II-D, Subpart 3 (Figs. 3 and 4). With the liner carrying no load, the shell has inner radius $R_i = 1.500$ m and thickness $t = \tnosh$ mm, hence $D_o = 3.35$ m and $D_o/t = 19.7$. The unsupported length is defined as in NB-3133.2, with the supporting lines at one third of the head depth from the tangent line; assuming hemispherical heads, $L = 7.0 + 2\cdot\tfrac{1}{3}\cdot R_o = \ldots$ m and $L/D_o = \ldots$.
+\paragraph{Internal pressure (NB-3221).} Interpolating Table~2 at \Tmeannosh$^\circ C$ gives $S_y = 270.1$~MPa, so $2S_y/3 = 180.0$~MPa is now lower than $S_u/3 = 183.3$~MPa and $S_m = 180.0$~MPa. With $p_{D,i} = 8.25$~MPa and $R_w = 1.500$~m (NB-3122.2(a)), the required thickness becomes
+\[
+  t = \frac{8.25 \cdot 1.500}{180.0 - 4.125}~\text{m} = 70.3~\text{mm} < \text{\tnosh}\ \text{mm},
+\]
+so the internal-pressure check would still be satisfied.
 
-Entering Fig. 3 with $L/D_o$ and $D_o/t$ gives $A = \ldots$, which depends on geometry only, so it is unchanged with respect to the tentative-temperature calculation. At the design temperature $T_d =$ \Tmeannosh$^\circ C$, obtained as the maximum through-thickness average metal temperature of the lined shell (NCA-2142.1(b), NB-3112.2), Fig. 4 gives $B = \ldots$ MPa and $E = \ldots$ GPa, interpolated between the adjacent temperature curves. The allowable external pressure is
+\paragraph{External pressure (NB-3133).} With $R_i = 1.505$~m (base metal, NB-3122.2(b)) and $t$=\tnosh mm, $D_o = 3.33$~m, $D_o/t = 20.8$, $L = 8.11$~m and $L/D_o = 2.435$, hence $A = 5.6\cdot10^{-3}$. Factor $B$, however, cannot be read at \Tmeannosh$^\circ C$: the material chart (Fig.~CS-5) has no curve above 345~°C, and extrapolation is not permitted. At 345~°C, $B = 127$~MPa and $p_a = 8.14$~MPa $\geq p_{D,e} = 7.5$~MPa, but this value is not valid at the actual design temperature.
 
-$$P_a = \frac{4B}{3\,(D_o/t)} = \ldots\ \text{MPa}$$
+\paragraph{Outcome.} The iteration of items 4--7 cannot be closed within Division~1. The design temperature (\Tmeannosh$^\circ C$) and the maximum metal temperature (\Tmaxnosh$^\circ C$) exceed the 370~°C limit of NB-1120 and NB-3112.4, so the material cannot be used at these temperatures, whatever the thickness. The internal-pressure result above is therefore only formal. The loop is closed in Part~3, once the thermal shield lowers the metal temperature.
 
-Since $P_a = \ldots$ MPa $\ge P_{ext} = \ldots$ MPa, the tentative thickness of 170 mm is verified under external pressure at the actual design temperature, with a residual margin of $\ldots\,\%$. The increase of $T_d$ with respect to the tentative value lowers $B$ and $E$ and therefore $P_a$, but does not change the outcome of the check. 
 
-The thickness is therefore governed by external pressure and is consistent with the design temperature. The iteration on $t$ converges, but the design temperature and the peak metal temperature exceed the $370^\circ C$ limit of NB-1120/NB-3112.4, which no thickness change can fix. This motivates the use of the thermal shield.
 
-\subsection{Design temperature iteration}
-\subsection{Preliminary and Z3ST thermo-mechanical assessment}
+\subsection*{Preliminary and Z3ST thermo-mechanical assessment}
 \begin{table}[H]\centering\small
 \caption{Stress verification, Service Level A (no shield).}
 \begin{tabular}{lccc}
@@ -373,7 +371,24 @@ $P_L+P_b+Q$ & \dots & $3S_m$ & \dots \\
 \end{tabular}
 \end{table}
 
-\subsection{Verification of preliminary choices (Part 2)}
+\section*{Part 2 - Verification of preliminary choices}
+
+\paragraph{Maximum metal temperature.}
+For the lined shell without thermal shield, $T_{max}=$ \Tmaxnosh~\si{\celsius}
+(at 106~mm from the vessel inner surface) and $T_d=\bar T=$ \Tmeannosh~\si{\celsius}
+(Sec.~\ref{sec:temp_profile}). $T_{max}>T_d$ is consistent with the Code, which
+defines $T_d$ on the mean metal temperature through the thickness (NCA-2142.1(b)).
+Both exceed the \SI{370}{\celsius} limit of Table~1, while the tentative
+\SI{350}{\celsius} of Part~1, item~2 neglected gamma heating.
+
+\paragraph{Outcome.} The answer to Part~0, question~1 is not confirmed: the shell
+would operate in the creep range of ferritic steels (NB-1120), not covered by
+Subsection NB and by a time-independent $S_m$. The shell is not admissible
+(NB-3112.4), and no thickness change can fix this (Sec.~\ref{sec:closure}).
+A thermal shield is required (Part~3).
+
+%point 2 of part 2
+
 \begin{table}[H]\centering\small
 \caption{Part 0 answers: confirmed or changed.}
 \begin{tabular}{p{5.5cm}p{3cm}p{6cm}}
@@ -388,7 +403,7 @@ Design temperature & \dots & \dots \\
 \end{table}
 
 % ------------------------------------------------------------
-\section{Thermal shield (Part 3, items 1--7)}
+\section*{Part 3 - Thermal shield}
 \assump{Slab geometry, flow split between the two channels, same material as vessel.}
 
     \paragraph{The criteria for the selection of the thermal shield material  } The thermal shield is a steel cylinder placed between the barrel and the vessel that absorbs most of the gamma radiation. Its faces see no pressure difference, so its thickness is set by the shielding function only \cite{Cumo}. The material should have:
@@ -409,40 +424,42 @@ Design temperature & \dots & \dots \\
     \end{itemize}
     As a reactor vessel internal, the shield is constructed according to ASME III, Division 1, Subsection NG \cite{ASMEintro}.
      \paragraph{Corrosion Issue} Corrosion protection is not required by the Code. The shield retains no pressure, so a loss of thickness does not threaten its integrity and is covered by a corrosion allowance. A protection would only limit the release of corrosion products, which form activated crud in the primary circuit \cite{Glasstone}. The shield is therefore left unprotected.
-    \paragraph{Thermal Shield Thickness} A shield of thickness $s$ transmits the fraction $f=e^{-\mu s}$ of the gamma flux \cite{Cumo}, so the source at the wetted surface becomes $q'''_w=$ \qzero$\,e^{-\mu s}$ MW/m$^3$. The vessel shell ($t=$ \tnosh{} mm) is admissible if:
-    \begin{enumerate}
-        \item $T_{max}\le 370^\circ$C, the limit of Table 1 (NB-1120, NB-3112.4);
-        \item the thermal stress intensity is below $3S_m=550$ MPa (Level A, NB-3222.2). Since $\Delta p=0$ in normal operation, only the thermal stress enters the check.
-    \end{enumerate}
     
-    The heat equation is linear, so temperatures and stresses scale with $f$. The minimum thickness was found with the Z3ST input file. For increasing $s$, the Z3ST model solves the 1D radial conduction in liner and shell, computes the elastic thermal stresses, and keeps the smallest $s$ that meets both boundary conditions.
+\paragraph{Thermal shield thickness} A shield of thickness $s$ transmits the fraction $f=e^{-\mu s}$ of the gamma flux \cite{Cumo,Lombardi}, so the source at the wetted surface becomes \qzero$\,e^{-\mu s}$ MW/m$^3$. The vessel shell ($t=$ \tnosh{} mm) is admissible if $T_{max}\le 370^\circ$C (Table 1, NB-1120, NB-3112.4) and if the thermal stress intensity is below $3S_m=550$ MPa (Level A, NB-3222.2; with $\Delta p=0$ only the thermal stress enters the check).
 
-    The temperature limit governs: it requires $s_{min}=$ \tsmin{} mm, while the stress condition is already met. We select $s=$ \tts{} mm. The margin covers the approximations below and gives a stiff shell, 7 m high, immersed in the coolant flow. The same value is used for steel shields in the example of Cumo \cite{Cumo}. With this thickness, the shield absorbs 70\% of the gamma flux (Tab. \ref{tab:ts_sizing}).
+With constant properties and fixed boundary conditions the heat equation is linear. The temperature of the shell is therefore the pure-conduction field $T_c(x)$ plus the gamma-induced field scaled by $f$:
+\[
+T(x;f)=T_c(x)+f\,\big[T_\gamma(x)-T_c(x)\big]
+\]
+with $T_\gamma$ the Z3ST profile without shield (Sec.~\ref{sec:temp_profile}). At the position of the maximum, $x_m=106$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.9^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
+\[
+f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.9)/(\Tmaxnosh-202.9),3)}
+\qquad\Rightarrow\qquad
+s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.9)/(\Tmaxnosh-202.9))/24,1)}\ \text{mm}
+\]
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (Sec.~\ref{sec:radius}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary script \texttt{shield\_thickness.py}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
-    \begin{table}[H]\centering\small
-    \caption{Thermal shield sizing ($s=0$: Z3ST; other columns: script).}
-    \label{tab:ts_sizing}
-    \begin{tabular}{lccc}
-    \toprule
-    Quantity & $s=0$ & $s_{min}=$ \tsmin{} mm & $s=$ \tts{} mm \\
-    \midrule
-    $q'''_0$ at wetted surface [MW/m$^3$] & \qzero & \qzerominsh & \qzerosh \\
-    $T_{max}$ shell [$^\circ$C] & \Tmaxnosh & 367.4 & 272.2 \\
-    $\bar T$ shell [$^\circ$C] & \Tmeannosh & 350.6 & 265.7 \\
-    Thermal stress intensity [MPa] & 484 & 337 & 123 \\
-    \bottomrule
-    \end{tabular}
-    \end{table}
+We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in the next section.
 
-    \assump{Gamma flux impinging on the inner surface of the shield \cite{Homework}; attenuation in the water gap neglected; build-up factor kept constant behind the shield \cite{Lombardi}; $h_1$ without shield (conservative, since the shield narrows the channel and raises $h_1$); liner neglected in the stress analysis (NB-3122.3).}
+\paragraph{One or two shields} Two shields of $s/2$ each give the same total attenuation $e^{-\mu s}$ as one shield of thickness $s$, so the vessel is not affected \cite{Cumo}. They only lower the temperature inside each shield. A single \tts{} mm shield, cooled on both faces ($h_{in}=h_{out}=9163$ W/m$^2$K), already reaches only $220^\circ$C, 6 K above the coolant, with a thermal stress intensity of 8 MPa. Two 7.5 mm shields would bring these to $216^\circ$C and 2 MPa, at the cost of a second component, more supports and narrower channels. A single shield is therefore adopted.
 
-\subsection{Temperature profile in the shield}
+\assump{Gamma flux impinging on the inner surface of the shield \cite{Homework}; water between shield and liner taken as transparent (conservative) \cite{G4}; build-up factor kept constant behind the shield \cite{Lombardi}; liner neglected in the stress analysis (NB-3122.3).}
+\subsection*{Temperature profile in the shield}
 \figplaceholder{4cm}{$T(x)$ across the thermal shield}
-\subsection{Design conditions and stresses}
-\subsection{Effect of the shield inner radius}
+\subsection*{Design conditions and stresses}
+\subsection*{Effect of the shield inner radius}
+\label{sec:radius}
+The shield splits the 250 mm downcomer into two annular channels in parallel, between the barrel and the shield (inner) and between the shield and the liner (outer). With the gamma flux assumed on its inner surface, the position of the shield does not change the attenuation, but it sets the two gaps and therefore how the flow divides. The flow divides until both channels see the same pressure drop, $\Delta p_j=(f_j L/D_{h,j}+K)\,\rho u_j^2/2$, with $f_j=0.184\,\mathrm{Re}_j^{-0.2}$ (McAdams) and $K=1.5$ for entrance and exit losses; Dittus-Boelter then gives $h_{in}$ and $h_{out}$ \cite{G3}. For $s=$ \tts{} mm:
+\begin{enumerate}
+    \item the concentrated losses dominate (friction is about 16\% of the total resistance), so the velocity is nearly the same in the two channels, 1.5--1.9 m/s;
+    \item moving the shield from the barrel side (outer gap 205 mm) to the vessel side (outer gap 35 mm), $h_{out}$ only rises from 8.4 to 9.8 kW/m$^2$K, because a narrower gap has a smaller $D_h$;
+    \item the effect on the vessel is negligible: its $T_{max}$ changes by about 2 K.
+\end{enumerate}
+The Reynolds numbers ($0.6$--$5\cdot10^6$) exceed the range of the McAdams friction factor ($\mathrm{Re}<10^6$), but friction is a small share of the pressure drop, so the split is barely affected.
 
+Since the thermal effect is negligible, the position is set by the other criteria. A smaller radius gives a lighter and cheaper shield, but brings it closer to the core, where the flux is higher. Narrow gaps raise the risk of flow-induced vibrations, complicate supports and in-service inspection, and must accommodate the differential thermal expansion of barrel, shield and vessel. Cumo also suggests keeping a coolant gap between shield and vessel, to keep the vessel cold \cite{Cumo}. The shield is therefore placed in the middle of the annulus, with two channels of 117.5 mm: the flow divides almost equally (47.6\% in the inner channel) and $h_{in}=h_{out}=9163$ W/m$^2$K.
 % ------------------------------------------------------------
-\section{Vessel protected by the thermal shield (Part 3, item 8)}
+\subsection*{Vessel protected by the thermal shield}
 \begin{table}[H]\centering\small
 \caption{Comparison with and without thermal shield.}
 \begin{tabular}{lcc}
@@ -458,8 +475,14 @@ Vessel thickness [mm] & \tnosh & \dots \\
 \end{tabular}
 \end{table}
 
+\section*{Part 4 - Open points}
+
+\paragraph{1. Corrosion analysis}
+
+\paragraph{6. Slab solution comparison}
+
 % ------------------------------------------------------------
-\section{Conclusions}
+\section*{Conclusions}
 \begin{itemize}
   \item Final design: \dots
   \item Main criticalities and limits of the assumptions: \dots
