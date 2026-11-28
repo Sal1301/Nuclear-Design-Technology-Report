@@ -437,13 +437,13 @@ With constant properties and fixed boundary conditions the heat equation is line
 \[
 T(x;f)=T_c(x)+f\,\big[T_\gamma(x)-T_c(x)\big]
 \]
-with $T_\gamma$ the Z3ST profile without shield (\textit{\nameref{sec:temp_profile}}). At the position of the maximum, $x_m=106$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.9^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
+with $T_\gamma$ the Z3ST profile without shield (\textit{\nameref{sec:temp_profile}}). At the position of the maximum, $x_m=108$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.7^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
 \[
-f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.9)/(\Tmaxnosh-202.9),3)}
+f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.7)/(\Tmaxnosh-202.7),3)}
 \qquad\Rightarrow\qquad
-s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.9)/(\Tmaxnosh-202.9))/24,1)}\ \text{mm}
+s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.7)/(\Tmaxnosh-202.7))/24,1)}\ \text{mm}
 \]
-This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (\textit{\nameref{sec:radius}}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary script \texttt{shield\_thickness.py}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (\textit{\nameref{sec:radius}}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{shield\_thickness.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
 We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in \textit{\nameref{sec:shielded}}.
 
@@ -509,14 +509,15 @@ Vessel thickness [mm] & \tnosh & \dots \\
 
 \paragraph{Option B: austenitic shield.} A 15~mm SA-240 304 shield gives the same attenuation, so the vessel is unchanged. Its thermal-stress index $\alpha E/[k(1-\nu)]$ is $2.39\cdot10^5$~Pa\,m/W, 2.3 times that of SA-533~B \cite{Glasstone}: $T_{max}$ rises only from 220 to 223~$^\circ$C, while the thermal stress intensity grows from 8 to 19~MPa. The limit is $3S_m=377$~MPa ($S_m=126$~MPa at 223~$^\circ$C, Section~II-D, Table~2A) \cite{ASME3}, and the temperature limit rises to 425~$^\circ$C (NB-1120) \cite{Homework}. The drawbacks are metallurgical. Type 304 is not a low-carbon grade: welding can sensitize it and cause intergranular attack along the welds in water, so a post-weld solution anneal or a low-carbon grade is needed \cite{Glasstone}. Austenitic steels are also more susceptible than ferritic ones to stress-corrosion cracking, especially with chlorides in the water \cite{Glasstone}. Finally, the larger $\alpha$ makes the shield grow radially about 1~mm more than a ferritic one from 20~$^\circ$C; the 117.5~mm gaps absorb this, but the supports must allow it.
 
-\begin{table}[H]\centering\small
-\caption{Thermal shield options (Level A, steady state).}
+\begin{table}[H]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Thermal shield options (Level A, steady state). For option A: cladding / base metal.}
 \begin{tabular}{lccccc}
 \toprule
 Option & Steel [mm] & $T_{max}$ [$^\circ$C] & SI, gradient [MPa] & $3S_m$ [MPa] & Vessel $T_{max}$ [$^\circ$C]\\
 \midrule
 SA-533 B, unprotected & 15 & 220 & 8 & 550 & 356\\
-A: 304L / SA-533 B / 304L & 5+15+5 & 231 & 33 (clad), 9 (base) & 317 (clad), 550 & 323\\
+A: 304L/SA-533 B/304L & 5+15+5 & 231 & 33 / 9 & 317 / 550 & 323\\
 B: SA-240 304 & 15 & 223 & 19 & 377 & 356\\
 \bottomrule
 \end{tabular}
