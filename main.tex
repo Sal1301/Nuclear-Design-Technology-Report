@@ -24,7 +24,7 @@
 
 \input{data/variables_nosh.tex}
 \input{data/variables_sh.tex}
-\input{data}
+\input{data/variables_precalc}
 
 \sisetup{detect-all, per-mode=symbol, group-digits=false}
 
@@ -162,16 +162,16 @@ p_{D,e} = 7.5~\text{MPa}\
 \]
 The tentative design temperature is choosen as:
 \[
-T_{design}=350 ^\circ
+T_{design}=350 ^\circ \text{C}
 \]
-This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$ limit of NB-1120 and NB-3112.4.
+This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$C limit of NB-1120 and NB-3112.4.
 
 \subsection*{Tentative thickness of the cylindrical shell}
     \paragraph{Thickness required under internal pressure} The formula stated in the ASME code is:
     \[
     t=\frac{p_{D,i}\cdot R_w}{S_m-0.5\cdot p_{D,i}}
     \]
-    where $P$ is the design pressure, $R_w$ the wetted radius (inner face of the liner) and $S_m$ is the design stress intensity value. At $350\ C^\circ$ we have $S_y=285~\text{MPa}$ while $S_u(T)=const.=550~\text{MPa} $ and so:
+    where $P$ is the design pressure, $R_w$ the wetted radius (inner face of the liner) and $S_m$ is the design stress intensity value. At $350^\circ$C we have $S_y=285~\text{MPa}$ while $S_u(T)=const.=550~\text{MPa} $ and so:
     \[
     S_m=\min\left(\frac{S_u}{3},\frac{2S_y}{3}\right)=183.3~\text{MPa}
     \]
@@ -308,7 +308,7 @@ not in the thermal one (NB-3122.3).
 
 The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
-\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at $106~mm$ from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at $108$~mm from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
 \paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=402.2^\circ$C, $\bar T=392.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
 
 \begin{table}[ht]
@@ -323,7 +323,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     Wetted surface            & 236.3 & --- \\
     Vessel inner surface      & 280.5 & 236.7 \\
     Vessel outer surface      & 414.3 & 395.2 \\
-    $T_{max}$ (position, mm)  & \Tmaxnosh (108) & 402.2 (111) \\
+    $T_{max}$ (position, mm)  & \Tmaxnosh  (108) & 402.2 (111) \\
     $\bar T$ across vessel    & \Tmeannosh & 392.5 \\
     \hline
   \end{tabular}
@@ -343,17 +343,17 @@ With the source, the profile exhibits an internal maximum, as the deposited powe
 \label{sec:closure}
 
 \assump{Design temperature = max average metal temperature; NB-3222 limits.}
-\paragraph{Design temperature.} The design temperature is the maximum mean metal temperature through the thickness of the lined shell (Part~0): $T_d = \bar T=$ \Tmeannosh$^\circ C$, much higher than the tentative 350~°C, which neglected the iteration with the thermal analysis. Both checks of item~3 are repeated at this temperature.
+\paragraph{Design temperature.} The design temperature is the maximum mean metal temperature through the thickness of the lined shell (Part~0): $T_d = \bar T=$ \Tmeannosh$^\circ$C, much higher than the tentative 350~°C, which neglected the iteration with the thermal analysis. Both checks of item~3 are repeated at this temperature.
 
-\paragraph{Internal pressure (NB-3221).} Interpolating Table~2 at \Tmeannosh$^\circ C$ gives $S_y = 270.1$~MPa, so $2S_y/3 = 180.0$~MPa is now lower than $S_u/3 = 183.3$~MPa and $S_m = 180.0$~MPa. With $p_{D,i} = 8.25$~MPa and $R_w = 1.500$~m (NB-3122.2(a)), the required thickness becomes
+\paragraph{Internal pressure (NB-3221).} Interpolating Table~2 at \Tmeannosh$^\circ$C gives $S_y = 270.1$~MPa, so $2S_y/3 = 180.0$~MPa is now lower than $S_u/3 = 183.3$~MPa and $S_m = 180.0$~MPa. With $p_{D,i} = 8.25$~MPa and $R_w = 1.500$~m (NB-3122.2(a)), the required thickness becomes
 \[
   t = \frac{8.25 \cdot 1.500}{180.0 - 4.125}~\text{m} = 70.3~\text{mm} < \text{\tnosh}\ \text{mm},
 \]
 so the internal-pressure check would still be satisfied.
 
-\paragraph{External pressure (NB-3133).} With $R_i = 1.505$~m (base metal, NB-3122.2(b)) and $t$=\tnosh mm, $D_o = 3.33$~m, $D_o/t = 20.8$, $L = 8.11$~m and $L/D_o = 2.435$, hence $A = 5.6\cdot10^{-3}$. Factor $B$, however, cannot be read at \Tmeannosh$^\circ C$: the material chart (Fig.~CS-5) has no curve above 345~°C, and extrapolation is not permitted. At 345~°C, $B = 127$~MPa and $p_a = 8.14$~MPa $\geq p_{D,e} = 7.5$~MPa, but this value is not valid at the actual design temperature.
+\paragraph{External pressure (NB-3133).} With $R_i = 1.505$~m (base metal, NB-3122.2(b)) and $t$=\tnosh mm, $D_o = 3.33$~m, $D_o/t = 20.8$, $L = 8.11$~m and $L/D_o = 2.435$, hence $A = 5.6\cdot10^{-3}$. Factor $B$, however, cannot be read at \Tmeannosh$^\circ$C: the material chart (Fig.~CS-5) has no curve above 345~°C, and extrapolation is not permitted. At 345~°C, $B = 127$~MPa and $p_a = 8.14$~MPa $\geq p_{D,e} = 7.5$~MPa, but this value is not valid at the actual design temperature.
 
-\paragraph{Outcome.} The iteration of items 4--7 cannot be closed within Division~1. The design temperature (\Tmeannosh$^\circ C$) and the maximum metal temperature (\Tmaxnosh$^\circ C$) exceed the 370~°C limit of NB-1120 and NB-3112.4, so the material cannot be used at these temperatures, whatever the thickness. The internal-pressure result above is therefore only formal. The loop is closed in Part~3, once the thermal shield lowers the metal temperature.
+\paragraph{Outcome.} The iteration of items 4--7 cannot be closed within Division~1. The design temperature (\Tmeannosh$^\circ$C) and the maximum metal temperature (\Tmaxnosh$^\circ$C) exceed the 370~°C limit of NB-1120 and NB-3112.4, so the material cannot be used at these temperatures, whatever the thickness. The internal-pressure result above is therefore only formal. The loop is closed in Part~3, once the thermal shield lowers the metal temperature.
 
 
 
@@ -382,8 +382,7 @@ $P_L+P_b+Q$ & \dots & $3S_m$ & \dots & \dots\\
 
 \paragraph{Maximum metal temperature.}
 For the lined shell without thermal shield, $T_{max}=$ \Tmaxnosh~\si{\celsius}
-(at 106~mm from the vessel inner surface) and $T_d=\bar T=$ \Tmeannosh~\si{\celsius}
-(Sec.~\ref{sec:temp_profile}). $T_{max}>T_d$ is consistent with the Code, which
+(at 108~mm from the vessel inner surface) and $T_d=\bar T=$ \Tmeannosh~\si{\celsius}. $T_{max}>T_d$ is consistent with the Code, which
 defines $T_d$ on the mean metal temperature through the thickness (NCA-2142.1(b)).
 Both exceed the \SI{370}{\celsius} limit of Table~1, while the tentative
 \SI{350}{\celsius} of Part~1, item~2 neglected gamma heating.
@@ -502,7 +501,7 @@ Vessel thickness [mm] & \tnosh & \dots \\
 \section*{Annex -- Open points (Part 4)}
 \addcontentsline{toc}{section}{Annex}
 \subsection*{Point 1: Corrosion analysis}
-\assump{Slab geometry \cite{Cumo}; $h_{in}=h_{out}=\honeout$ W/m$^2$K on both faces \cite{G3}; same $\mu$ for all steels \cite{Homework}; SA-240 304 takes the properties of 304L in Table~1, since Section~II-D lists both grades in the same thermal-expansion, conductivity and modulus tables \cite{ASME3}; uniform in-plane strain through the thickness (bending restrained by the cylinder) and zero net force; cladding stress-free at 20~$^\circ$C (upper bound).}
+\assump{Slab geometry \cite{Cumo}; $h_{in}=h_{out}=$ \honeout W/m$^2$K on both faces \cite{G3}; same $\mu$ for all steels \cite{Homework}; SA-240 304 takes the properties of 304L in Table~1, since Section~II-D lists both grades in the same thermal-expansion, conductivity and modulus tables \cite{ASME3}; uniform in-plane strain through the thickness (bending restrained by the cylinder) and zero net force; cladding stress-free at 20~$^\circ$C (upper bound).}
 
 \paragraph{What does not change.} All steels have the same attenuation coefficient \cite{Homework}, so the flux reaching the vessel depends only on the total steel thickness of the shield. Protecting the shield affects the vessel only if it adds thickness. In both options the shield stays far below its temperature limit.
 
@@ -532,7 +531,7 @@ B: SA-240 304 & 15 & 223 & 19 & 377 & 356\\
     \includegraphics[width=0.42\textwidth]{Figures/Slab_Check.pdf}
     \vspace{-20pt} 
 \end{wrapfigure}
-The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($4.1^\circ C$ difference). Thus we can say that the slab solution is not conservative since it estimate a maximum temperature lower then the one obtained from the code. Why this happens?\par
+The analytical slab solution (vessel alone, $x$ from the inner face, $q_0'''$ at $x=0$) was used as a check: it gives $T_{max}=$ \Tmaxslab$^\circ$C against \Tmaxnosh$^\circ$C from Z3ST ($4.1^\circ$C difference). Thus we can say that the slab solution is not conservative since it estimate a maximum temperature lower then the one obtained from the code. Why this happens?\par
 The source is the same in both models: $q'''(r)=q_0'''\cdot e^{-\mu(r-a)}$. Moreover the outer side is nearly adiabatic and the heat leaves mainly through the inner (wetted) side. Let's analyze the two heat fluxes:
 \[
 q_{slab}''(x)=\int_x^tq_o'''e^{-\mu x'}dx' \hspace{2cm} q_{cylinder}''(r)=\frac{1}{r}\int_r^bq'''(r')r'dr'=\int_r^bq'''(r')\cdot\frac{r'}{r}\ dr'
