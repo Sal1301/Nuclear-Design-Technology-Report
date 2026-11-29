@@ -322,11 +322,11 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 236.4 & --- \\
-    Vessel inner surface      & 280.5 & 236.7 \\
-    Vessel outer surface      & 414.3 & 395.2 \\
-    $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 402.2 (111.0) \\
-    $\bar T$ across vessel    & \Tmeannosh & 392.5 \\
+    Wetted surface            & 239.3 & --- \\
+    Vessel inner surface      & 283.2 & 239.5 \\
+    Vessel outer surface      & 420.0 & 397.8 \\
+    $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 404.8 (111.0) \\
+    $\bar T$ across vessel    & \Tmeannosh & 376.5 \\
     \hline
   \end{tabular}
 \end{table}
@@ -457,10 +457,10 @@ We select $s=$ \tts{} mm, with a margin on the approximations listed below. The 
 \begin{figure}
     \centering
     \includegraphics[width=0.7\linewidth]{Figures/Z3ST_shield.pdf}
-    \caption{Stationary temperature profile across the \tts~mm thermal shield (Z3ST), with primary water flowing on both faces. The maximum temperature (217.3~$^\circ$C) is reached 6.8~mm from the inner surface; the mean metal temperature is 216.3~$^\circ$C.}
+    \caption{Stationary temperature profile across the \tts~mm thermal shield (Z3ST), with primary water flowing on both faces. The maximum temperature (220.2~$^\circ$C) is reached 6.8~mm from the inner surface; the mean metal temperature is 219.2~$^\circ$C.}
     \label{fig:z3st_shield}
 \end{figure}
-The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 217.3$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason the inner surface (214.5 $^\circ$C) is slightly hotter than the outer one (214.2$^\circ$C). Both surface temperatures are only a few tenths of a kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are high. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 216.3$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
+The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.2$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason the inner surface (217.3 $^\circ$C) is slightly hotter than the outer one (217.0$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.2$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
 \subsection*{Design conditions and stresses}
 \subsection*{Effect of the shield inner radius}
 \label{sec:radius}
