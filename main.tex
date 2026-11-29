@@ -162,7 +162,7 @@ p_{D,e} = 7.5~\text{MPa}\
 \]
 The tentative design temperature is chosen as:
 \[
-T_{design}=350 ^\circ \text{C}
+T_{design}=350^\circ \text{C}
 \]
 This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$C limit of NB-1120 and NB-3112.4.
 
@@ -175,7 +175,7 @@ This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$
     \[
     S_m=\min\left(\frac{S_u}{3},\frac{2S_y}{3}\right)=183.3~\text{MPa}
     \]
-    Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_w=1,500\ m$ we obtain:
+    Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_w=1.500\ m$ we obtain:
     \[
     t=\frac{8.25~\text{MPa}\cdot 1.500\ m}{183.3~\text{MPa}-4.15~\text{MPa}}\approx69\ mm
     \]
@@ -306,7 +306,7 @@ under the design conditions (NB-3122.1). Since its thickness is less than 10\% o
 the total wall thickness, it can be neglected in the Level~A stress analysis, but
 not in the thermal one (NB-3122.3).
 
-The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
+The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from the previous section.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
 \paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
 \paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=402.2^\circ$C, $\bar T=392.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
@@ -358,7 +358,7 @@ so the internal-pressure check would still be satisfied.
 
 
 \subsection*{Preliminary and Z3ST thermo-mechanical assessment}
-Preliminary calculation: $\sigma_{prel}=$ \sigmaPrel
+Preliminary calculation: $\sigma_{prel}=$ \sigmaPrel MPa.\\
 Internal surface of the vessel 
 \begin{enumerate}
     \item $\sigma_{z,max}=$ \SmaxZ~MPa
@@ -391,7 +391,7 @@ Both exceed the \SI{370}{\celsius} limit of Table~1, while the tentative
 \paragraph{Outcome.} The answer to Part~0, question~1 is not confirmed: the shell
 would operate in the creep range of ferritic steels (NB-1120), not covered by
 Subsection NB and by a time-independent $S_m$. The shell is not admissible
-(NB-3112.4), and no thickness change can fix this (Sec.~\ref{sec:closure}).
+(NB-3112.4), and no thickness change can fix this.
 A thermal shield is required (Part~3).
 
 %point 2 of part 2
