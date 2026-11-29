@@ -24,6 +24,7 @@
 
 \input{data/variables_nosh.tex}
 \input{data/variables_sh.tex}
+\input{}
 
 \sisetup{detect-all, per-mode=symbol, group-digits=false}
 
@@ -322,7 +323,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     Wetted surface            & 236.3 & --- \\
     Vessel inner surface      & 280.5 & 236.7 \\
     Vessel outer surface      & 414.3 & 395.2 \\
-    $T_{max}$ (position, mm)  & \Tmaxnosh (106) & 402.2 (111) \\
+    $T_{max}$ (position, mm)  & \Tmaxnosh (108) & 402.2 (111) \\
     $\bar T$ across vessel    & \Tmeannosh & 392.5 \\
     \hline
   \end{tabular}
@@ -431,19 +432,19 @@ Design temperature & \dots & \dots \\
     As a reactor vessel internal, the shield is constructed according to ASME III, Division 1, Subsection NG \cite{ASMEintro}.
      \paragraph{Corrosion Issue} Corrosion protection is not required by the Code. The shield retains no pressure, so a loss of thickness does not threaten its integrity and is covered by a corrosion allowance. A protection would only limit the release of corrosion products, which form activated crud in the primary circuit \cite{Glasstone}. The shield is therefore left unprotected.
     
-\paragraph{Thermal shield thickness} A shield of thickness $s$ transmits the fraction $f=e^{-\mu s}$ of the gamma flux \cite{Cumo,Lombardi}, so the source at the wetted surface becomes \qzero$\,e^{-\mu s}$ MW/m$^3$. The vessel shell ($t=$ \tnosh{} mm) is admissible if $T_{max}\le 370^\circ$C (Table 1, NB-1120, NB-3112.4) and if the thermal stress intensity is below $3S_m=550$ MPa (Level A, NB-3222.2; with $\Delta p=0$ only the thermal stress enters the check).
+\paragraph{Thermal shield thickness} A shield of thickness $s$ transmits the fraction $f=e^{-\mu s}$ of the gamma flux \cite{Cumo,Lombardi}, so the source at the wetted surface becomes \qzero$\,e^{-\mu s}$ MW/m$^3$. The vessel shell ($t=$ \tnosh mm) is admissible if $T_{max}\le 370^\circ$C (Table 1, NB-1120, NB-3112.4) and if the thermal stress intensity is below $3S_m=550$ MPa (Level A, NB-3222.2; with $\Delta p=0$ only the thermal stress enters the check).
 
 With constant properties and fixed boundary conditions the heat equation is linear. The temperature of the shell is therefore the pure-conduction field $T_c(x)$ plus the gamma-induced field scaled by $f$:
 \[
 T(x;f)=T_c(x)+f\,\big[T_\gamma(x)-T_c(x)\big]
 \]
-with $T_\gamma$ the Z3ST profile without shield (\textit{\nameref{sec:temp_profile}}). At the position of the maximum, $x_m=108$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.7^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
+with $T_\gamma$ the Z3ST profile without shield. At the position of the maximum, $x_m=108$ mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=202.7^\circ$C follows from the conduction heat flux of 3.49 kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
 \[
 f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.7)/(\Tmaxnosh-202.7),3)}
 \qquad\Rightarrow\qquad
 s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.7)/(\Tmaxnosh-202.7))/24,1)}\ \text{mm}
 \]
-This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$ (\textit{\nameref{sec:radius}}), so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{shield\_thickness.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=9163$ W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
 We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in \textit{\nameref{sec:shielded}}.
 
