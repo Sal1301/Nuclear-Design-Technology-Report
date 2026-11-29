@@ -15,6 +15,8 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[super]{natbib}
+\setlength{\bibsep}{2pt}
+
 \usepackage{subcaption}
 \usepackage{wrapfig}
 \usepackage{xfp}
@@ -142,7 +144,7 @@ NB-7410 requires that the set pressure of at least one pressure relief device of
 p_{D,i} = 1.1\,p_{op} = 8.25~\text{MPa} 
 \]
 The margin is set by the relief-device logic, not by the shell strength.\\
-\textit{External pressure (LOCA).} No analogous margin is required. The CPP water is still and unpowered: no physical mechanism can raise its pressure above the operating value while the primary is depressurised and no relief device protects it from an overpressure that cannot occur. Moreover, the safety factor against buckling is already built into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be undubly conservative and sizing against buckling is expensive. Hence
+\textit{External pressure (LOCA).} No analogous margin is required. The CPP water is still and unpowered: no physical mechanism can raise its pressure above the operating value while the primary is depressurised and no relief device protects it from an overpressure that cannot occur. Moreover, the safety factor against buckling is already built into factor $B$ of the NB-3133 chart procedure. Adding 10\% here would be undoubtedly conservative and sizing against buckling is expensive. Hence
 \[
 p_{D,e} = p_{op} = 7.5~\text{MPa}, \qquad p_i = 0.
 \]
@@ -160,9 +162,9 @@ In agreement with Part~0, two design pressures are specified:
 p_{D,i} = 8.25~\text{MPa}\  \qquad
 p_{D,e} = 7.5~\text{MPa}\ 
 \]
-The tentative design temperature is choosen as:
+The tentative design temperature is chosen as:
 \[
-T_{design}=350 ^\circ \text{C}
+T_{design}=350^\circ \text{C}
 \]
 This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$C limit of NB-1120 and NB-3112.4.
 
@@ -175,7 +177,7 @@ This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$
     \[
     S_m=\min\left(\frac{S_u}{3},\frac{2S_y}{3}\right)=183.3~\text{MPa}
     \]
-    Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_w=1,500\ m$ we obtain:
+    Thus imposing $p_{D,i}=8.25~\text{MPa}$ and $R_w=1.500\ m$ we obtain:
     \[
     t=\frac{8.25~\text{MPa}\cdot 1.500\ m}{183.3~\text{MPa}-4.15~\text{MPa}}\approx69\ mm
     \]
@@ -216,11 +218,11 @@ This value allow us to neglect the creep phenomena. It is below the $370 ^\circ$
     \[
     \text{margin}=\frac{p_a-p_{D,e}}{p_{D,e}}
     \]
-    The value of thickness giving acceptable results are $150\ mm$, $155\ mm$ and $160\ mm$ but we can't choose the first two due to the margin, which is too small. Then the choosen thickness for the following is:
+    The value of thickness giving acceptable results are $150\ mm$, $155\ mm$ and $160\ mm$ but we can't choose the first two due to the margin, which is too small. Then the chosen thickness for the following is:
     \[
     t=\text{\tnosh} \ mm
     \]
-    \paragraph{Tentative thickness of the vessel cylindrical shell} From item 3a and item 3b we obtain two value of thickness, respectively accounting for the internal pressure and external pressure. We see that the second one is greater, meaning that the sizing of the vessel is external pressure dominated. The choosen value of thickness is then:
+    \paragraph{Tentative thickness of the vessel cylindrical shell} From item 3a and item 3b we obtain two value of thickness, respectively accounting for the internal pressure and external pressure. We see that the second one is greater, meaning that the sizing of the vessel is external pressure dominated. The chosen value of thickness is then:
     \[
     t=\text{\tnosh}\ mm
     \]
@@ -306,7 +308,7 @@ under the design conditions (NB-3122.1). Since its thickness is less than 10\% o
 the total wall thickness, it can be neglected in the Level~A stress analysis, but
 not in the thermal one (NB-3122.3).
 
-The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from Sec.~\ref{sec:gamma}.\par
+The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from the previous section.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
 \paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
 \paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=402.2^\circ$C, $\bar T=392.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
@@ -320,11 +322,11 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 236.3 & --- \\
-    Vessel inner surface      & 280.5 & 236.7 \\
-    Vessel outer surface      & 414.3 & 395.2 \\
-    $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 402.2 (111.0) \\
-    $\bar T$ across vessel    & \Tmeannosh & 392.5 \\
+    Wetted surface            & 239.3 & --- \\
+    Vessel inner surface      & 283.2 & 239.5 \\
+    Vessel outer surface      & 420.0 & 397.8 \\
+    $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 404.8 (111.0) \\
+    $\bar T$ across vessel    & \Tmeannosh & 376.5 \\
     \hline
   \end{tabular}
 \end{table}
@@ -333,7 +335,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{Figures/Z3ST_noshield.pdf}
-    \caption{Radial temperature profile across liner and vessel (Z3ST), with and without liner, and without gamma sourrce.}
+    \caption{Radial temperature profile across liner and vessel (Z3ST), with and without liner, and without gamma source.}
     \label{fig:T_r}
 \end{figure}
 
@@ -358,6 +360,7 @@ so the internal-pressure check would still be satisfied.
 
 
 \subsection*{Preliminary and Z3ST thermo-mechanical assessment}
+Preliminary calculation: $\sigma_{prel}=$ \sigmaPrel MPa.\\
 Internal surface of the vessel 
 \begin{enumerate}
     \item $\sigma_{z,max}=$ \SmaxZ~MPa
@@ -390,7 +393,7 @@ Both exceed the \SI{370}{\celsius} limit of Table~1, while the tentative
 \paragraph{Outcome.} The answer to Part~0, question~1 is not confirmed: the shell
 would operate in the creep range of ferritic steels (NB-1120), not covered by
 Subsection NB and by a time-independent $S_m$. The shell is not admissible
-(NB-3112.4), and no thickness change can fix this (Sec.~\ref{sec:closure}).
+(NB-3112.4), and no thickness change can fix this.
 A thermal shield is required (Part~3).
 
 %point 2 of part 2
@@ -443,15 +446,21 @@ f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-202.7)/(\Tmaxnosh
 \qquad\Rightarrow\qquad
 s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-202.7)/(\Tmaxnosh-202.7))/24,1)}\ \text{mm}
 \]
-This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=$ \honeout W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=$ \honeout~ W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
 We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in supplementary notebook \texttt{Thermal Shield Analysis.ipynb}.
 
-\paragraph{One or two shields} Two shields of $s/2$ each give the same total attenuation $e^{-\mu s}$ as one shield of thickness $s$, so the vessel is not affected \cite{Cumo}. They only lower the temperature inside each shield. A single \tts{} mm shield, cooled on both faces ($h_{in}=h_{out}=$ \honeout                                                     W/m$^2$K), already reaches only $220^\circ$C, 6 K above the coolant, with a thermal stress intensity of 8 MPa. Two 7.5 mm shields would bring these to $216^\circ$C and 2 MPa, at the cost of a second component, more supports and narrower channels. A single shield is therefore adopted.
+\paragraph{One or two shields} Two shields of $s/2$ each give the same total attenuation $e^{-\mu s}$ as one shield of thickness $s$, so the vessel is not affected \cite{Cumo}. They only lower the temperature inside each shield. A single \tts{} mm shield, cooled on both faces ($h_{in}=h_{out}=$ \honeout~W/m$^2$K), already reaches only $220^\circ$C, 6 K above the coolant, with a thermal stress intensity of 8 MPa. Two 7.5 mm shields would bring these to $216^\circ$C and 2 MPa, at the cost of a second component, more supports and narrower channels. A single shield is therefore adopted.
 
 \assump{Gamma flux impinging on the inner surface of the shield \cite{Homework}; water between shield and liner taken as transparent (conservative) \cite{G4}; build-up factor kept constant behind the shield \cite{Lombardi}; liner neglected in the stress analysis (NB-3122.3).}
 \subsection*{Temperature profile in the shield}
-\figplaceholder{4cm}{$T(x)$ across the thermal shield}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/Z3ST_shield.pdf}
+    \caption{Stationary temperature profile across the \tts~mm thermal shield (Z3ST), with primary water flowing on both faces. The maximum temperature (220.2~$^\circ$C) is reached 6.8~mm from the inner surface; the mean metal temperature is 219.2~$^\circ$C.}
+    \label{fig:z3st_shield}
+\end{figure}
+The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.2$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason the inner surface (217.3 $^\circ$C) is slightly hotter than the outer one (217.0$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.2$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
 \subsection*{Design conditions and stresses}
 \subsection*{Effect of the shield inner radius}
 \label{sec:radius}
@@ -463,21 +472,36 @@ The shield splits the 250 mm downcomer into two annular channels in parallel, be
 \end{enumerate}
 The Reynolds numbers ($0.6$--$5\cdot10^6$) exceed the range of the McAdams friction factor ($\mathrm{Re}<10^6$), but friction is a small share of the pressure drop, so the split is barely affected.
 
-Since the thermal effect is negligible, the position is set by the other criteria. A smaller radius gives a lighter and cheaper shield, but brings it closer to the core, where the flux is higher. Narrow gaps raise the risk of flow-induced vibrations, complicate supports and in-service inspection, and must accommodate the differential thermal expansion of barrel, shield and vessel. Cumo also suggests keeping a coolant gap between shield and vessel, to keep the vessel cold \cite{Cumo}. The shield is therefore placed in the middle of the annulus, with two channels of 117.5 mm: the flow divides almost equally (47.6\% in the inner channel) and $h_{in}=h_{out}=$ \honeout W/m$^2$K.
-% ------------------------------------------------------------
+Since the thermal effect is negligible, the position is set by the other criteria. A smaller radius gives a lighter and cheaper shield, but brings it closer to the core, where the flux is higher. Narrow gaps raise the risk of flow-induced vibrations, complicate supports and in-service inspection, and must accommodate the differential thermal expansion of barrel, shield and vessel. Cumo also suggests keeping a coolant gap between shield and vessel, to keep the vessel cold \cite{Cumo}. The shield is therefore placed in the middle of the annulus, with two channels of 117.5 mm: the flow divides almost equally (47.6\% in the inner channel) and $h_{in}=h_{out}=$ \honeout ~W/m$^2$K.
 \subsection*{Vessel protected by the thermal shield}
-\label{sec:shielded}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Z3ST_shielded.pdf}
+\caption{Radial temperature profile across liner and vessel (Z3ST) with thermal shield, and comparison with the non-shielded case.}
+    \label{fig:T_r_shield}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Z3ST_stress_shield.pdf}
+\caption{Principal stresses across the shielded vessel.}
+    \label{fig:Stress_shield}
+\end{figure}
+Internal surface of the vessel 
+\begin{enumerate}
+    \item $\sigma_{z,max}=$ \SmaxZSH~MPa
+    \item $\sigma_{\theta,max}=$ \SmaxThetaSH~MPa
+    \item $\sigma_{r}=$ \SmaxRSH~MPa
+\end{enumerate}
 \begin{table}[H]\centering\small
 \caption{Comparison with and without thermal shield.}
 \begin{tabular}{lcc}
 \toprule
 Quantity & No shield & With shield \\
 \midrule
-$q'''_0$ at shell inner surface [\si{\mega\watt\per\meter\cubed}] & \qlin & \dots \\
-$T_{max}$ [\si{\celsius}] & \Tmaxnosh & \dots \\
-Design temperature [\si{\celsius}] & \dots & \dots \\
+$q'''_0$ at shell inner surface [\si{\mega\watt\per\meter\cubed}] & \qlin & \qzerosh \\
+$T_{max}$ [\si{\celsius}] & \Tmaxnosh & \Tmaxsh \\
+Design temperature [\si{\celsius}] & \Tmeannosh & \Tmeansh \\
 Max thermal stress [MPa] & \dots & \dots \\
-Vessel thickness [mm] & \tnosh & \dots \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -494,14 +518,14 @@ Vessel thickness [mm] & \tnosh & \dots \\
 % ANNEX (max 2 pagine) - SOLO Part 4
 % ============================================================
 \renewcommand*{\bibfont}{\footnotesize}
-{\footnotesize \bibliography{References}}
+{\footnotesize\bibliography{References}}
 
 \clearpage
 \appendix
 \section*{Annex -- Open points (Part 4)}
 \addcontentsline{toc}{section}{Annex}
 \subsection*{Point 1: Corrosion analysis}
-\assump{Slab geometry \cite{Cumo}; $h_{in}=h_{out}=$ \honeout W/m$^2$K on both faces \cite{G3}; same $\mu$ for all steels \cite{Homework}; SA-240 304 takes the properties of 304L in Table~1, since Section~II-D lists both grades in the same thermal-expansion, conductivity and modulus tables \cite{ASME3}; uniform in-plane strain through the thickness (bending restrained by the cylinder) and zero net force; cladding stress-free at 20~$^\circ$C (upper bound).}
+\assump{Slab geometry \cite{Cumo}; $h_{in}=h_{out}=$ \honeout ~W/m$^2$K on both faces \cite{G3}; same $\mu$ for all steels \cite{Homework}; SA-240 304 takes the properties of 304L in Table~1, since Section~II-D lists both grades in the same thermal-expansion, conductivity and modulus tables \cite{ASME3}; uniform in-plane strain through the thickness (bending restrained by the cylinder) and zero net force; cladding stress-free at 20~$^\circ$C (upper bound).}
 
 \paragraph{What does not change.} All steels have the same attenuation coefficient \cite{Homework}, so the flux reaching the vessel depends only on the total steel thickness of the shield. Protecting the shield affects the vessel only if it adds thickness. In both options the shield stays far below its temperature limit.
 

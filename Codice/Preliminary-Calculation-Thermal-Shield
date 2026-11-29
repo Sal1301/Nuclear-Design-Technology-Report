@@ -7,7 +7,7 @@
         "colab_type": "text"
       },
       "source": [
-        "<a href=\"https://colab.research.google.com/github/Sal1301/Nuclear-Design-Technology-Report/blob/main/Preliminary_Calculation_Thermal_Shield.ipynb\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+        "<a href=\"https://colab.research.google.com/github/Sal1301/Nuclear-Design-Technology-Report/blob/main/Codice/Preliminary-Calculation-Thermal-Shield\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
       ]
     },
     {
@@ -75,7 +75,7 @@
         "outputId": "a29e7fd6-84ec-4755-989c-063ecf4b7d00"
       },
       "id": "u2OZ-bZu_iud",
-      "execution_count": 57,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -95,7 +95,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 58,
+      "execution_count": null,
       "metadata": {
         "id": "c02"
       },
@@ -152,7 +152,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 59,
+      "execution_count": null,
       "metadata": {
         "id": "c04",
         "outputId": "68ede746-a22e-4ec4-ee2e-e25f6b412b32",
@@ -210,7 +210,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 60,
+      "execution_count": null,
       "metadata": {
         "id": "c06",
         "outputId": "4bdffe02-4516-4636-f30c-583332a26c8c",
@@ -263,7 +263,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 61,
+      "execution_count": null,
       "metadata": {
         "id": "c08",
         "outputId": "6b845d81-ff90-4496-aee0-e06c702de0c1",
@@ -314,7 +314,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 62,
+      "execution_count": null,
       "metadata": {
         "id": "c10",
         "outputId": "b33ae070-9323-4b73-8586-1aea40216fb1",
@@ -402,7 +402,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 63,
+      "execution_count": null,
       "metadata": {
         "id": "c13",
         "outputId": "4a171288-28e8-47e5-a475-499288ff80ba",
@@ -462,7 +462,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 64,
+      "execution_count": null,
       "metadata": {
         "id": "c16",
         "outputId": "71814b2b-6dae-4d6d-e414-1d5bf463f46d",
@@ -532,7 +532,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 65,
+      "execution_count": null,
       "metadata": {
         "id": "c18",
         "outputId": "b1927ec3-c8fa-4332-83b6-3b8975b048b3",
@@ -616,7 +616,7 @@
         "outputId": "75eff846-a50d-4703-ac5e-5dbb60af1da6"
       },
       "id": "koul1nCU_pKh",
-      "execution_count": 66,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
