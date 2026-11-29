@@ -15,6 +15,8 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[super]{natbib}
+\setlength{\bibsep}{2pt}
+
 \usepackage{subcaption}
 \usepackage{wrapfig}
 \usepackage{xfp}
@@ -471,9 +473,25 @@ The shield splits the 250 mm downcomer into two annular channels in parallel, be
 The Reynolds numbers ($0.6$--$5\cdot10^6$) exceed the range of the McAdams friction factor ($\mathrm{Re}<10^6$), but friction is a small share of the pressure drop, so the split is barely affected.
 
 Since the thermal effect is negligible, the position is set by the other criteria. A smaller radius gives a lighter and cheaper shield, but brings it closer to the core, where the flux is higher. Narrow gaps raise the risk of flow-induced vibrations, complicate supports and in-service inspection, and must accommodate the differential thermal expansion of barrel, shield and vessel. Cumo also suggests keeping a coolant gap between shield and vessel, to keep the vessel cold \cite{Cumo}. The shield is therefore placed in the middle of the annulus, with two channels of 117.5 mm: the flow divides almost equally (47.6\% in the inner channel) and $h_{in}=h_{out}=$ \honeout ~W/m$^2$K.
-% ------------------------------------------------------------
 \subsection*{Vessel protected by the thermal shield}
-\label{sec:shielded}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Z3ST_shielded.pdf}
+\caption{Radial temperature profile across liner and vessel (Z3ST) with thermal shield, and comparison with the non-shielded case.}
+    \label{fig:T_r_shield}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Z3ST_stress_shield.pdf}
+\caption{Principal stresses across the shielded vessel.}
+    \label{fig:Stress_shield}
+\end{figure}
+Internal surface of the vessel 
+\begin{enumerate}
+    \item $\sigma_{z,max}=$ \SmaxZSH~MPa
+    \item $\sigma_{\theta,max}=$ \SmaxThetaSH~MPa
+    \item $\sigma_{r}=$ \SmaxRSH~MPa
+\end{enumerate}
 \begin{table}[H]\centering\small
 \caption{Comparison with and without thermal shield.}
 \begin{tabular}{lcc}
@@ -500,7 +518,7 @@ Max thermal stress [MPa] & \dots & \dots \\
 % ANNEX (max 2 pagine) - SOLO Part 4
 % ============================================================
 \renewcommand*{\bibfont}{\footnotesize}
-{\footnotesize \bibliography{References}}
+{\footnotesize\bibliography{References}}
 
 \clearpage
 \appendix
