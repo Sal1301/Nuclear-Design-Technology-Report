@@ -310,8 +310,8 @@ not in the thermal one (NB-3122.3).
 
 The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from the previous section.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
-\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $236.4^\circ$C at the wetted surface to $280.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $414.3^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
-\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=402.2^\circ$C, $\bar T=392.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
+\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $239.1^\circ$C at the wetted surface to $283.3^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $416.8^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=404.8^\circ$C, $\bar T=376.5^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
 
 \begin{table}[ht]
 \centering
@@ -322,9 +322,9 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 239.3 & --- \\
-    Vessel inner surface      & 283.2 & 239.5 \\
-    Vessel outer surface      & 420.0 & 397.8 \\
+    Wetted surface            & 239.1 & --- \\
+    Vessel inner surface      & 283.3 & 239.5 \\
+    Vessel outer surface      & 416.8 & 397.8 \\
     $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 404.8 (111.0) \\
     $\bar T$ across vessel    & \Tmeannosh & 376.5 \\
     \hline
