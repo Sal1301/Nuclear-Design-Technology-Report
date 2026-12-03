@@ -339,7 +339,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \label{fig:T_r}
 \end{figure}
 
-With the source, the profile exhibits an internal maximum, as the deposited power is removed both towards the primary fluid and, through the thermal insulation, towards the CPP water. Without the source, the profile is monotonic and the metal stays close to the primary fluid temperature, with heat fluxes of \fluxin~kW\,m$^{-2}$ and \fluxout~kW\,m$^{-2}$ at the inner and outer surfaces of the shell, respectively, entirely set by the thermal resistance of the insulation. The comparison shows that the thermal load on the vessel is dominated by gamma heating rather than by the primary-fluid/CPP temperature difference.
+With the source, the profile exhibits an internal maximum, as the deposited power is removed both towards the primary fluid and, through the thermal insulation, towards the CPP water. Without the source, the profile is monotonic and the metal stays close to the primary fluid temperature, with heat fluxes of -\fluxin~kW\,m$^{-2}$ and \fluxout~kW\,m$^{-2}$ at the inner and outer surfaces of the shell, respectively, entirely set by the thermal resistance of the insulation. The comparison shows that the thermal load on the vessel is dominated by gamma heating rather than by the primary-fluid/CPP temperature difference. All calculation are reported in the notebook \texttt{NonShielded ThermoMechanical Analysis.ipynb}.
 
 \subsection*{Closure of design and structural verification}
 \label{sec:closure}
@@ -440,13 +440,13 @@ With constant properties and fixed boundary conditions the heat equation is line
 \[
 T(x;f)=T_c(x)+f\,\big[T_\gamma(x)-T_c(x)\big]
 \]
-with $T_\gamma$ the Z3ST profile without shield. At the position of the maximum, $x_m=$\xmax~mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=$\Tcxm$^\circ$C follows from the conduction heat flux of \fluxin~kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
+with $T_\gamma$ the Z3ST profile without shield. At the position of the maximum, $x_m=$\xmax~mm, $T_\gamma=$ \Tmaxnosh$^\circ$C, while $T_c=$ \Tcxm$^\circ$C follows from the conduction heat flux of \fluxin~kW/m$^2$ through film, liner and shell. Imposing $T_{max}=370^\circ$C:
 \[
 f_T=\frac{370-T_c(x_m)}{T_{max,0}-T_c(x_m)}=\fpeval{round((370-\Tcxm)/(\Tmaxnosh-\Tcxm),3)}
 \qquad\Rightarrow\qquad
 s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-\Tcxm)/(\Tmaxnosh-\Tcxm))/24,1)}\ \text{mm}
 \]
-This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=$ \honeout~ W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=$\tsmin~ mm with $h_1$ and 11.5 mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
+This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=$ \honeout~ W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and \tsmin~mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
 We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in supplementary notebook \texttt{Thermal Shield Analysis.ipynb}.
 
