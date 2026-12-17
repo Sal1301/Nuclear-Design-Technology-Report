@@ -117,8 +117,7 @@ differences. Pressures are gauge (NB-3112.1(b)).
   $p_{D,i} = 1.1\,p_{op} = 8.25$~MPa, i.e.\ 10\% above the
   operating pressure (see Design pressure margin).
 \end{enumerate}
-The static head of the CPP water ($\approx 0.1$~bar) is negligible. \\
-
+The static head of the CPP water ($\approx 0.1$~bar) is negligible.\par
 The design temperature is not set by these scenarios. According to
 NCA-2142.1(b) and NB-3112.2(a), it shall not be less than the maximum, over the
 axial slices, of the mean metal temperature through the thickness under Level~A
@@ -561,11 +560,9 @@ B: SA-240 304 & 15 & 223 & 19 & 377 & 356\\
 
 \paragraph{Outcome.} Both options are admissible with large margins, and neither requires a change to the vessel. Option~B is a single material with no bonded interface, but it doubles the thermal stress and requires control of sensitization at the welds. Option~A keeps a ferritic base matched to the vessel, at the cost of a bimetallic component whose cladding must be checked for fatigue.
 \clearpage   % Point 6 starts on its own page (the Annex stays within 2 pages)
+
 \subsection*{Point 6: Slab solution comparison}
 
-\noindent
-\begin{minipage}[t]{0.52\textwidth}
-\vspace{0pt}
 The analytical slab solution was computed on the same lined wall and with
 the same boundary conditions as the cylindrical solution of Z3ST. The two solutions practically coincide
 (Fig.~\ref{fig:slab}): the peak is 426.4\,$^\circ$C for the slab and
@@ -573,15 +570,15 @@ the same boundary conditions as the cylindrical solution of Z3ST. The two soluti
 401.5\,$^\circ$C, the vessel inner surface 282.4 and 283.4\,$^\circ$C. The
 slab is conservative at the peak by only 1~K, and not systematically, since
 it underestimates the inner-surface temperature by the same amount.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\textwidth}
-\vspace{0pt}\centering
-\includegraphics[width=\linewidth]{Figures/Slab_Check.pdf}
-\captionof{figure}{Slab and cylindrical solutions, lined vessel without shield.}
-\label{fig:slab}
-\end{minipage}
 
-\medskip
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/Slab_Check.pdf}
+    \caption{Slab and cylindrical solutions, lined vessel without shield.}
+    \label{fig:slab}
+\end{figure}
+
+
 Two geometric effects distinguish the cylinder from the slab and they act
 in opposite directions.
 \begin{enumerate}
