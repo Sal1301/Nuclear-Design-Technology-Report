@@ -321,8 +321,8 @@ not in the thermal one (NB-3122.3).
 
 The steady-state heat equation in cylindrical coordinates was solved with Z3ST on the liner--vessel domain, with $k(r)$ piecewise constant and $q'''(r)$ from the previous section.\par
 \paragraph{Boundary conditions} Convection to the primary fluid at the wetted surface ($h_1=7498$ W\,m$^{-2}$K$^{-1}$, $T_f=214^\circ$C); convection to the CPP water through the insulation at the vessel outer surface ($U_2=\Utwo$ W\,m$^{-2}$K$^{-1}$, $T=70^\circ$C); continuity of temperature and heat flux at the liner--vessel interface (perfect contact). The problem is 1D radial, with constant properties (Table~1).\par
-\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $239.1^\circ$C at the wetted surface to $283.3^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $416.8^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
-\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=405^\circ$C, $\bar T=376.6^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $43.8~K$.
+\paragraph{Results} Figure~\ref{fig:T_r} and Table~\ref{tab:T-profile} report the profile. The temperature rises from $239.3^\circ$C at the wetted surface to $283.5^\circ$C at the liner-vessel interface, reaches its maximum $T_{max}=$ \Tmaxnosh$^\circ$C at \xmax~mm from the vessel inner surface, and decreases to $416.9^\circ$C at the outer surface. The maximum lies inside the wall because the heat deposited in the inner part flows towards the primary fluid, and that deposited in the outer part towards the CPP water. The mean metal temperature, computed as $\bar T=\int T\,r\,dr/\int r\, dr$, is \Tmeannosh$^\circ$C, which is the design temperature of item~8. Both $T_{max}$ and $\bar T$ exceed the $370^\circ$C limit of Table~1, so this thickness is not admissible without a thermal shield (Part~3).\par
+\paragraph{Effect of the liner} Removing the liner (same vessel, same boundary conditions) gives $T_{max}=405^\circ$C, $\bar T=376.6^\circ$C. Two effects compete: even though the liner attenuates the gamma flux by a factor $e^{-24\cdot0.005}\simeq0.89$, lowering $q'''$ at the vessel inner surface (from \qzero\ to \qlin\ MW\,m$^{-3}$) and thus the peak, on the other hand its lower conductivity ($20.1$ vs. $37.8$ W\,m$^{-1}$K$^{-1}$) adds a thermal resistance and raises the vessel inner-surface temperature by $42.8~K$.
 
 \begin{table}[ht]
 \centering
@@ -334,7 +334,7 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
      & With liner & Without liner \\
     \hline
     Wetted surface            & 239.3 & --- \\
-    Vessel inner surface      & 283.5 & 239.5 \\
+    Vessel inner surface      & 283.5 & 239.3 \\
     Vessel outer surface      & 416.9 & 397.8 \\
     $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 405.0 (111.0) \\
     $\bar T$ across vessel    & \Tmeannosh & 376.6 \\
@@ -511,7 +511,7 @@ We select $s=$ \tts{} mm, with a margin on the approximations listed below. The 
     \label{fig:z3st_shield}
 \end{wrapfigure}
 
-The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.2$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason, the inner surface (217.5 $^\circ$C) is slightly hotter than the outer one (217.2$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.2$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
+The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.3$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason, the inner surface (217.5 $^\circ$C) is slightly hotter than the outer one (217.2$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.3$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
 
 \subsection*{Design conditions and stresses}
 
@@ -560,7 +560,7 @@ The heat conduction equation in cylindrical coordinates was solved with Z3ST usi
 Quantity & No shield & With shield & Difference\\
 \midrule
 $T$ wetted surface [$^\circ$C] & 239.3 & 228.3 & $-11.0$\\
-$T$ shell inner surface [$^\circ$C] &  283.5 & 258.9 & $-24.66$\\
+$T$ shell inner surface [$^\circ$C] &  283.5 & 258.9 & $-24.6$\\
 $T$ shell outer surface [$^\circ$C] &  416.9 & 347.6 & $-69.3$\\
 Maximum $T$ [$^\circ$C] & 425.4 & 355.0 & $-70.4$\\
 Position of maximum $T$ & 106~mm & 102~mm & ---\\
@@ -590,7 +590,7 @@ SA-533 steel limit [$^\circ$C] & 370 & 370 & ---\\
 \end{figure}
 
 
-The maximum temperature is not at the surface but inside the wall, about 100~mm from the inner face. This happens because heat is generated throughout the thickness, decaying outward, and can only leave toward the fluid through the wetted face, since the outer insulation removes very little. The inner layers, close to the fluid, stay cool, while the intermediate ones reach the highest temperature.
+The maximum temperature is not at the surface but inside the wall, about 100~mm from the inner face. This happens because heat is generated throughout the thickness, decaying outward, and leaves mostly toward the fluid through the wetted face, since the outer insulation removes very little. The inner layers, close to the fluid, stay cool, while the intermediate ones reach the highest temperature.
 
 \textbf{Without the shield, the maximum temperature (425.4~$^\circ$C) exceeds the 370~$^\circ$C limit of the shell steel.} With the shield it drops to 355.0~$^\circ$C and stays below the limit, which justifies its use.
 
@@ -662,7 +662,7 @@ This is $\approx$ 69~mm versus the 160~mm of the shell, a margin of more than tw
 
 As for external pressure (NB-3133), the lower design temperature gives an equal or higher factor $B$ in the material chart, so the allowable external pressure does not get worse with the shield.
 
-\textbf{Conclusion:} the design temperature changes, from 401.4~$^\circ$C to 338.9~$^\circ$C. The thickness does not change. The 160~mm from the external pressure analisys complies in both cases, and the variation in $S_m$ is too small (0.5\,\%) to modify the required thickness. There is no need to iterate the design.
+\textbf{Conclusion:} the design temperature changes, from 401.4~$^\circ$C to 338.9~$^\circ$C. The thickness does not change. The 160~mm from the external pressure requirement complies in both cases, and the variation in $S_m$ is too small (0.5\,\%) to modify the required thickness. There is no need to iterate the design.
 
 
 % ------------------------------------------------------------
@@ -690,7 +690,7 @@ As for external pressure (NB-3133), the lower design temperature gives an equal 
 
 \paragraph{What does not change.} All steels have the same attenuation coefficient \cite{Homework}, so the flux reaching the vessel depends only on the total steel thickness of the shield. Protecting the shield affects the vessel only if it adds thickness. In both options the shield stays far below its temperature limit.
 
-\paragraph{Option A: clad shield.} Both faces are wetted, so both are clad with 5~mm of 304L, as the vessel, on the \tts{}~mm ferritic base (25~mm in total). The cladding is 40\% of the thickness, above the 10\% of NB-3122.3, so it enters both the thermal and the stress analysis \cite{ASME3}. The low conductivity of 304L raises $T_{max}$ by about 10~K. The main new load is the differential expansion between 304L ($\alpha=1.93\cdot10^{-5}$~K$^{-1}$) and SA-533~B ($1.54\cdot10^{-5}$~K$^{-1}$): heating from 20~$^\circ$C gives up to 128~MPa in the cladding and 80~MPa in the base metal. The Code classifies the thermal stress in a cladding with a different expansion coefficient as a local thermal stress, i.e.\ a peak stress (F), relevant only to fatigue (NB-3213.13(b)(3), Table~NB-3217-1) \cite{ASME3}: the $P+Q\le3S_m $ check is not affected, but a fatigue analysis of the cladding is required. The extra 10~mm of steel lower the transmitted fraction from 0.70 to 0.55, and the vessel $T_{max}$ drops from about 356 to 323~$^\circ$C. If this margin is not wanted, a 10~mm base with 2.5~mm claddings keeps the total at 15~mm and leaves the vessel unchanged.
+\paragraph{Option A: clad shield.} Both faces are wetted, so both are clad with 5~mm of 304L, as the vessel, on the \tts{}~mm ferritic base (25~mm in total). The cladding is 40\% of the thickness, above the 10\% of NB-3122.3, so it enters both the thermal and the stress analysis \cite{ASME3}. The low conductivity of 304L raises $T_{max}$ by about 10~K. The main new load is the differential expansion between 304L ($\alpha=1.93\cdot10^{-5}$~K$^{-1}$) and SA-533~B ($1.54\cdot10^{-5}$~K$^{-1}$): heating from 20~$^\circ$C gives up to 128~MPa in the cladding and 80~MPa in the base metal. The Code classifies the thermal stress in a cladding with a different expansion coefficient as a local thermal stress, i.e.\ a peak stress (F), relevant only to fatigue (NB-3213.13(b)(3), Table~NB-3217-1) \cite{ASME3}: the $P+Q\le3S_m $ check is not affected, but a fatigue analysis of the cladding is required. The extra 10~mm of steel lower the transmitted fraction from 0.70 to 0.55, and the vessel $T_{max}$ drops from 355 to 323~$^\circ$C. If this margin is not wanted, a 10~mm base with 2.5~mm claddings keeps the total at 15~mm and leaves the vessel unchanged.
 
 \paragraph{Option B: austenitic shield.} A 15~mm SA-240 304 shield gives the same attenuation, so the vessel is unchanged. Its thermal-stress index $\alpha E/[k(1-\nu)]$ is $2.39\cdot10^5$~Pa\,m/W, 2.3 times that of SA-533~B \cite{Glasstone}: $T_{max}$ rises only from 220 to 223~$^\circ$C, while the thermal stress intensity grows from 8 to 19~MPa. The limit is $3S_m =377$~MPa ($S_m =126$~MPa at 223~$^\circ$C, Section~II-D, Table~2A) \cite{ASME3}, and the temperature limit rises to 425~$^\circ$C (NB-1120) \cite{Homework}. The drawbacks are metallurgical. Type 304 is not a low-carbon grade: welding can sensitize it and cause intergranular attack along the welds in water, so a post-weld solution anneal or a low-carbon grade is needed \cite{Glasstone}. Austenitic steels are also more susceptible than ferritic ones to stress-corrosion cracking, especially with chlorides in the water \cite{Glasstone}. Finally, the larger $\alpha$ makes the shield grow radially about 1~mm more than a ferritic one from 20~$^\circ$C; the 117.5~mm gaps absorb this, but the supports must allow it.
 
@@ -701,9 +701,9 @@ As for external pressure (NB-3133), the lower design temperature gives an equal 
 \toprule
 Option & Steel [mm] & $T_{max}$ [$^\circ$C] & SI, gradient [MPa] & $3S_m $ [MPa] & Vessel $T_{max}$ [$^\circ$C]\\
 \midrule
-SA-533 B, unprotected & 15 & 220 & 8 & 550 & 356\\
+SA-533 B, unprotected & 15 & 220 & 8 & 550 & 355\\
 A: 304L/SA-533 B/304L & 5+15+5 & 231 & 33 / 9 & 317 / 550 & 323\\
-B: SA-240 304 & 15 & 223 & 19 & 377 & 356\\
+B: SA-240 304 & 15 & 223 & 19 & 377 & 355\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -717,7 +717,7 @@ The analytical slab solution was computed on the same lined wall and with
 the same boundary conditions as the cylindrical solution of Z3ST. The two solutions practically coincide
 (Fig.~\ref{fig:slab}): the peak is 426.4\,$^\circ$C for the slab and
 425.4\,$^\circ$C for the cylinder, the mean metal temperature 401.7 and
-401.5\,$^\circ$C, the vessel inner surface 282.4 and 283.4\,$^\circ$C. The
+401.4\,$^\circ$C, the vessel inner surface 282.4 and 283.5\,$^\circ$C. The
 slab is conservative at the peak by only 1~K, and not systematically, since
 it underestimates the inner-surface temperature by the same amount.
 
