@@ -1,5 +1,7 @@
 # Nuclear Design Technology Report
 
+(Commit di riferimento: 81ca166105fd9ac92daaf82efecf640857770600)
+
 Report LaTeX e notebook Python del progetto di Nuclear Design Technology.
 
 - [`main.tex`](main.tex): file principale del report. In Overleaf, usalo come documento principale.
