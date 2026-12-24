@@ -63,7 +63,7 @@
 
 Summary of the sizing approach and final results: vessel thickness
 $t_v=$ \tnosh~mm, design temperature $T_d=$ \Tmeansh~\si{\celsius}, thermal shield thickness
-$t_{ts}=$ \tts~mm, maximum thermal stress 314.3~MPa.
+$t_{ts}=$ \tts~mm, maximum thermal stress intensity 314.3~MPa.
 \end{abstract}
 
 \section*{Part 0 - Preliminary Questions}
@@ -333,9 +333,9 @@ The steady-state heat equation in cylindrical coordinates was solved with Z3ST o
     \hline
      & With liner & Without liner \\
     \hline
-    Wetted surface            & 239.1 & --- \\
-    Vessel inner surface      & 283.3 & 239.5 \\
-    Vessel outer surface      & 416.8 & 397.8 \\
+    Wetted surface            & 239.3 & --- \\
+    Vessel inner surface      & 283.5 & 239.5 \\
+    Vessel outer surface      & 416.9 & 397.8 \\
     $T_{max}$ (position, mm)  & \Tmaxnosh\ (\xmax) & 404.8 (111.0) \\
     $\bar T$ across vessel    & \Tmeannosh & 376.5 \\
     \hline
@@ -497,7 +497,7 @@ s_{min}=-\frac{\ln f_T}{\mu}=\fpeval{round(-1000*ln((370-\Tcxm)/(\Tmaxnosh-\Tcxm
 \]
 This estimate keeps $h_1$ at the wetted surface. With the shield, that surface faces the shield--liner channel, where $h_{out}=$ \honeout~ W/m$^2$K $>h_1$, so the estimate is conservative. A numerical solution of the lined shell in cylindrical coordinates, with the same cylindrical source profile used by Z3ST \cite{G4} (supplementary notebook \texttt{Preliminary Calculation - Thermal Shield.ipynb}), confirms the result: $s_{min}=12.5$ mm with $h_1$ and \tsmin~mm with $h_{out}$. The stress condition is less restrictive: the thermal stress intensity is 463 MPa even without shield.
 
-We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in supplementary notebook \texttt{Thermal Shield Analysis.ipynb}.
+We select $s=$ \tts{} mm, with a margin on the approximations listed below. The shield absorbs \fpeval{round(100*(1-exp(-24*\tts/1000)),0)}\% of the gamma flux, and the vessel reaches a preliminar value of $T_{max}\approx356^\circ$C and a thermal stress intensity of about 314 MPa, both admissible. The verification with Z3ST is reported in supplementary notebook \texttt{Thermal Shield Analysis.ipynb}.
 
 \paragraph{One or two shields} Two shields of $s/2$ each give the same total attenuation $e^{-\mu s}$ as one shield of thickness $s$, so the vessel is not affected \cite{Cumo}. They only lower the temperature inside each shield. A single \tts{} mm shield, cooled on both faces ($h_{in}=h_{out}=$ \honeout~W/m$^2$K), already reaches only $220^\circ$C, 6 K above the coolant, with a thermal stress intensity of 8 MPa. Two 7.5 mm shields would bring these to $216^\circ$C and 2 MPa, at the cost of a second component, more supports and narrower channels. A single shield is therefore adopted.
 
@@ -507,11 +507,11 @@ We select $s=$ \tts{} mm, with a margin on the approximations listed below. The 
     \vspace{-20pt} 
     \centering
     \includegraphics[width=\linewidth]{Figures/Z3ST_shield.pdf}
-    \caption{Stationary temperature profile across the \tts~mm thermal shield (Z3ST), with primary water flowing on both faces. The maximum temperature (220.2~$^\circ$C) is reached 6.8~mm from the inner surface; the mean metal temperature is 219.2~$^\circ$C.}
+    \caption{Stationary temperature profile across the \tts~mm thermal shield (Z3ST), with primary water flowing on both faces. The maximum temperature (220.3~$^\circ$C) is reached 6.8~mm from the inner surface; the mean metal temperature is 219.3~$^\circ$C.}
     \label{fig:z3st_shield}
 \end{wrapfigure}
 
-The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.2$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason the inner surface (217.3 $^\circ$C) is slightly hotter than the outer one (217.0$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.2$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
+The profile in Fig. \ref{fig:z3st_shield} is parabolic-like, as expected for a slab with a volumetric heat source cooled on both faces. The gamma heat generation is deposited inside the shield and removed by convection towards the two coolant channels, so the temperature peaks inside the metal and falls towards both surfaces. The maximum, 220.2$^\circ$C, lies at 6.8 mm from the inner surface, slightly before mid-thickness (7.5 mm). The source decays exponentially with depth, so more heat is generated in the inner half and the maximum shifts towards the inner face. For the same reason, the inner surface (217.5 $^\circ$C) is slightly hotter than the outer one (217.2$^\circ$C). Both surface temperatures are some kelvin above the coolant temperature (214$^\circ$C), because the Dittus–Boelter heat transfer coefficients on the two faces (\honeout~W/m$^2$K) are higher. The overall temperature rise across the shield is therefore only about 3 K, and the thermal stresses it induces are small. The mean metal temperature, 219.2$^\circ$C, is the value taken as the design temperature of the shield. It is well below the 370$^\circ$C limit of Table 1, so creep need not be considered.
 
 \subsection*{Design conditions and stresses}
 
@@ -559,9 +559,9 @@ The heat conduction equation in cylindrical coordinates was solved with Z3ST usi
 \toprule
 Quantity & No shield & With shield & Difference\\
 \midrule
-$T$ wetted surface [$^\circ$C] & 239.1 & 229 & $\approx -16$\\
-$T$ shell inner surface [$^\circ$C] &  283.5 & 259 & $\approx -26$\\
-$T$ shell outer surface [$^\circ$C] &  416.8 & 347 & $\approx -70$\\
+$T$ wetted surface [$^\circ$C] & 239.3 & 228.3 & $-11.0$\\
+$T$ shell inner surface [$^\circ$C] &  283.5 & 258.9 & $-24.66$\\
+$T$ shell outer surface [$^\circ$C] &  416.9 & 347.6 & $-69.3$\\
 Maximum $T$ [$^\circ$C] & 425.4 & 355.0 & $-70.4$\\
 Position of maximum $T$ & 106~mm & 102~mm & ---\\
 Average shell $T$ [$^\circ$C] & 401.4 & 338.9 & $-62.5$\\
@@ -662,13 +662,13 @@ This is $\approx$ 69~mm versus the 160~mm of the shell, a margin of more than tw
 
 As for external pressure (NB-3133), the lower design temperature gives an equal or higher factor $B$ in the material chart, so the allowable external pressure does not get worse with the shield.
 
-\textbf{Conclusion:} the design temperature changes, from 401.4~$^\circ$C to 338.9~$^\circ$C. The thickness does not change. The 160~mm complies in both cases, and the variation in $S_m$ is too small (0.5\,\%) to modify the required thickness. There is no need to iterate the design.
+\textbf{Conclusion:} the design temperature changes, from 401.4~$^\circ$C to 338.9~$^\circ$C. The thickness does not change. The 160~mm from the external pressure analisys complies in both cases, and the variation in $S_m$ is too small (0.5\,\%) to modify the required thickness. There is no need to iterate the design.
 
 
 % ------------------------------------------------------------
 \section*{Conclusions}
 \begin{itemize}
-  \item The shield reduces the gamma source at the shell inner face from 4.29 to 3.38~MW/m$^3$ ($-21$\,\%).
+  \item The shield reduces the gamma source at the vessel inner face from \qlin to \qlinsh~MW/m$^3$ ($-30$\,\%).
   \item The maximum temperature goes from 425.4~$^\circ$C to 355.0~$^\circ$C. Without the shield it exceeds the 370~$^\circ$C limit of SA-533 Gr.~B; with it, the limit is met.
   \item The design temperature drops from 401.4~$^\circ$C to 338.9~$^\circ$C.
   \item The shell thickness does not change. $S_m $ varies only from 182.4 to 183.3~MPa, and the 160~mm comfortably satisfies internal pressure (minimum $\approx$ 69~mm) in both cases.
